@@ -200,12 +200,15 @@ h2{font:600 clamp(22px,2.2vw,27px)/1.2 var(--display);letter-spacing:-.02em;max-
 
 /* curve tab */
 .curve-now{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.curve-side{display:grid;gap:16px;align-content:start}
+.curve-side .names{grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+.names .nm-t{font:600 20px/1.3 var(--display);color:var(--paper);letter-spacing:-.01em}
 .chart{padding:22px 24px 16px}
 .chart svg{display:block;width:100%;height:auto}
 .chart .ax{fill:var(--muted);font:500 14px var(--sans)}
 .chart .gl{stroke:var(--grid)}
 .chart .lab-t{font:600 15px var(--sans)}
-.nowbox{padding:24px 26px;display:grid;gap:14px;align-content:start}
+.nowbox{padding:24px 26px;display:grid;gap:14px;align-content:start;border:1px solid var(--hair);border-radius:18px;background:var(--card)}
 .nowbox .big{font:600 24px/1.3 var(--display);letter-spacing:-.01em}
 .nowbox p{color:var(--body)}
 .mnemo{display:flex;flex-wrap:wrap;gap:8px 26px;padding:14px 22px;font-size:16px;color:var(--body);margin-bottom:14px}
@@ -304,21 +307,15 @@ h2{font:600 clamp(22px,2.2vw,27px)/1.2 var(--display);letter-spacing:-.02em;max-
 .start-top h2{font:650 clamp(26px,2.6vw,34px)/1.2 var(--display);letter-spacing:-.02em;max-width:none}
 .start-top .lead{font-size:19px;line-height:1.55;color:var(--body);max-width:72ch}
 .start-top .intro{display:grid;gap:14px}
-/* the first screen ends on the chain card, never halfway through the next section */
-.start-top.fill{align-content:center}
-.start-top.big{padding:40px 40px 38px;gap:30px}
-.start-top.big .intro{gap:16px}
-.start-top.big h2{font-size:clamp(32px,3.1vw,46px)}
-.start-top.big .lead{font-size:21px;max-width:72ch}
-.start-top.big .chain .step{padding:26px 26px 24px;gap:10px}
-.start-top.big .chain .n{width:34px;height:34px;font-size:16px}
-.start-top.big .chain .t{font-size:22px}
-.start-top.big .chain p{font-size:17.5px}
-.start-top.tight{padding:20px 26px;gap:14px}
-.start-top.tight .intro{gap:8px}
-.start-top.tight .lead{font-size:17px}
-.start-top.tight .chain{gap:12px}
-.start-top.tight .chain .step{padding:12px 16px;gap:5px}
+.st-head{display:grid;gap:16px}
+.chain .step > .chev{display:none}
+.tabcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tabcard{display:grid;grid-template-columns:minmax(0,1fr) 14px;gap:4px 12px;align-content:start;padding:16px 20px;border-radius:14px;border:1px solid var(--hair);background:var(--fill);text-align:left;transition:border-color .15s,background .15s}
+.tabcard:hover{border-color:var(--hover-line);background:var(--hover)}
+.tabcard .t{font:600 17.5px/1.3 var(--display);color:var(--paper)}
+.tabcard .chev{color:var(--muted)}
+.tabcard p{grid-column:1 / -1;color:var(--body);font-size:15.5px}
+:root[data-theme=light] .tabcard{box-shadow:0 1px 2px rgba(22,17,31,.04)}
 .chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .chain li{position:relative;display:flex}
 .chain li:not(:last-child)::after{content:"→";position:absolute;right:-28px;width:28px;top:50%;transform:translateY(-50%);text-align:center;color:var(--muted);font:600 20px/1 var(--sans)}
@@ -473,6 +470,8 @@ mark.hl.flash{animation:hlflash 1.6s ease}
 .marking .panel button,.marking .panel .row,.marking .sheet button{-webkit-user-select:text;user-select:text}
 .markhint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 24px);padding:8px 8px 8px 18px;border-radius:16px;background:var(--sel-bg);color:var(--sel-fg);box-shadow:0 10px 30px var(--shadow);font-size:15px;line-height:1.4}
 .markhint .pbtn{height:40px;flex:none;border:0;background:var(--hl-solid);color:#1c1530}
+.markhint .pbtn.undo{background:transparent;color:inherit;border:1px solid currentColor;margin-right:-6px}
+.markhint .pbtn.undo:disabled{opacity:.4;cursor:default}
 .hlpop{position:fixed;z-index:30;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 11px;border-radius:999px;border:0;background:var(--sel-bg);color:var(--sel-fg);font-weight:600;font-size:15px;box-shadow:0 8px 24px var(--shadow);cursor:pointer}
 .hlpop svg{width:18px;height:18px;color:var(--hl-solid)}
 .shtools{display:flex;gap:8px;align-items:center;flex-shrink:0}
@@ -492,8 +491,8 @@ mark.hl.flash{animation:hlflash 1.6s ease}
 /* screen density: tighter than the PDF pages, and never applied while the PDF or picture is laid out */
 @media screen{
   body:not(.mode-print):not(.mode-poster){font-size:16px;line-height:1.5}
-  :where(body:not(.mode-print):not(.mode-poster)) .wrap{padding-top:24px;padding-bottom:96px}
-  :where(body:not(.mode-print):not(.mode-poster)) .navrow{margin-top:14px;margin-bottom:20px}
+  :where(body:not(.mode-print):not(.mode-poster)) .wrap{max-width:1600px;padding-top:20px;padding-bottom:96px}
+  :where(body:not(.mode-print):not(.mode-poster)) .navrow{margin-top:16px;margin-bottom:18px}
   :where(body:not(.mode-print):not(.mode-poster)) .panel{gap:22px}
   :where(body:not(.mode-print):not(.mode-poster)) .sec-h{margin-bottom:10px}
   :where(body:not(.mode-print):not(.mode-poster)) h2{font-size:clamp(21px,1.9vw,25px)}
@@ -532,10 +531,47 @@ mark.hl.flash{animation:hlflash 1.6s ease}
   .toolbtn .lbl{display:none}
   .toolbtn{padding:0 12px}
 }
-/* the chain steps line up their "Learn this" links */
 @media screen and (min-width:641px){
   .chain > li{display:grid}
-  .chain .step{grid-template-rows:auto auto 1fr auto}
+  .chain .step{grid-template-columns:auto minmax(0,1fr) 14px;grid-template-rows:auto 1fr;align-items:center;gap:8px 12px;padding:14px 18px}
+  .chain .step .n{width:28px;height:28px;font-size:14px}
+  .chain .step .t{font-size:18.5px}
+  .chain .step > .chev{display:block;color:var(--muted);justify-self:end}
+  .chain .step p{grid-column:1 / -1;align-self:start;font-size:15.5px}
+  .chain .step .more{display:none}
+  .start-top{padding:22px 28px;gap:16px}
+  .start-top h2{font-size:clamp(26px,2.2vw,32px)}
+  .start-top .intro{gap:8px}
+  .start-top .lead{font-size:17.5px;max-width:92ch}
+  .basics-grid{align-items:stretch}
+  .qgroup{display:flex;flex-direction:column}
+  .qgroup h3{margin-bottom:8px;font-size:18px}
+  .qgroup .qs{flex:1;display:flex;flex-direction:column}
+  .qs .row{flex:1;align-content:center;padding:10px 18px;gap:2px 12px}
+  .qs p{line-height:1.45}
+  .qs .q{font-size:16.5px}
+  .qs p{font-size:15px}
+  .words{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+  .words > div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+  .words > div:nth-last-child(-n+3){border-bottom:0}
+}
+@media screen and (min-width:1101px){
+  /* right now: the top section ends with room to spare on a laptop or desktop screen */
+  .rulecol{gap:14px}
+  .rule{padding:22px 26px;gap:14px}
+  .concepts{gap:8px}
+  .concepts .hit{height:38px;padding:0 13px;font-size:14.5px}
+  .concepts .clab{font-size:14.5px}
+  .levels .vv{display:flex;align-items:center;gap:12px}
+  .levels .row{padding-top:10px;padding-bottom:10px}
+  .st-head{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px}
+  .st-ex .rxlines > div{grid-template-columns:auto auto}
+}
+@media screen and (min-width:641px) and (max-width:1100px){
+  .tabcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .words{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .words > div:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+  .words > div:nth-last-child(-n+2){border-bottom:0}
 }
 /* tablets and narrow windows: the tabs wrap instead of scrolling sideways */
 @media screen and (min-width:641px) and (max-width:1099px){
@@ -594,7 +630,7 @@ mark.hl.flash{animation:hlflash 1.6s ease}
   .cvgrid,.whygrid,.names{grid-template-columns:minmax(0,1fr)}
   .names{gap:16px;padding:18px 20px}
   .flip,.asks{padding:18px 20px}
-  .chain,.words{grid-template-columns:minmax(0,1fr)}
+  .chain,.words,.tabcards{grid-template-columns:minmax(0,1fr)}
   .chain{gap:10px}
   .chain .step{grid-template-columns:32px minmax(0,1fr);gap:2px 14px;padding:14px 16px}
   .chain .n{grid-row:1 / 3}
@@ -654,7 +690,6 @@ mark.hl.flash{animation:hlflash 1.6s ease}
       <button class="themebtn" id="themebtn" type="button"></button>
     </div>
   </header>
-  <div class="key" id="key"></div>
 
   <div class="navrow">
   <label class="tabpick"><span>Go to section</span><select id="tabsel" aria-label="Go to section"></select></label>
@@ -681,7 +716,7 @@ mark.hl.flash{animation:hlflash 1.6s ease}
   <section class="panel" role="tabpanel" id="p-data" aria-labelledby="tab-data" hidden></section>
   <section class="panel" role="tabpanel" id="p-clock" aria-labelledby="tab-clock" hidden></section>
   <footer class="sitefoot" id="sitefoot"></footer>
-  <div class="markhint" id="markhint" hidden><span>Highlighter on. Click a word, or drag across words, to mark it. Click a mark to remove it.</span><button class="pbtn" id="markdone" type="button">Done</button></div>
+  <div class="markhint" id="markhint" hidden><span>Highlighter on. Click a word, or drag across words, to mark it. Click a mark to remove it.</span><button class="pbtn undo" id="markundo" type="button" disabled>Undo</button><button class="pbtn" id="markdone" type="button">Done</button></div>
 </div>
 
 <div class="poster" id="poster"></div>
@@ -1434,7 +1469,7 @@ function tzfill(html){
     return kind === "ET" ? `${fmtT(d, z)} ${lab}${shift} (${hm} ET)` : `${fmtT(d, z)} ${lab}${shift} <span class="nx">· ${hm} ET</span>`;
   });
 }
-const put = (el, html) => { el.innerHTML = tzfill(html); if (el.id && el.id.slice(0, 2) === "p-") applyMarks(el, el.id); };
+const put = (el, html) => { el.innerHTML = tzfill(html); if (el.id && el.id.slice(0, 2) === "p-"){ applyMarks(el, el.id); if (typeof queueFold === "function") queueFold(); } };
 function zoneOptions(){
   const sel = document.getElementById("tzsel"); if (!sel) return;
   sel.innerHTML = ZONES.map(([k,t]) => { const tz = k === "auto" ? LOCAL : k; return `<option value="${k}"${k === ZPICK ? " selected" : ""}>${t} (${zoneLabel(tz)})</option>`; }).join("");
@@ -1450,7 +1485,7 @@ const QUESTION = {}; START.groups.forEach(([g, qs]) => qs.forEach(([k, q]) => QU
 
 /* ---------- header ---------- */
 const KEYHTML = `<div>${mv("2Y u")}<span>Green: it went up</span></div><div>${mv("NQ d")}<span>Red: it went down, yields and the dollar too</span></div><div><span class="rx"><span class="to">→</span><span class="out">${mv("NQ d")}</span></span><span>After the arrow: what stocks do</span></div>`;
-document.getElementById("key").innerHTML = KEYHTML;
+
 /* header line: when the sheet was updated and the next release, in the viewer's zone */
 function renderHead(){
   const z = zone(), now = new Date();
@@ -1481,20 +1516,18 @@ new MutationObserver(paintThemeBtn).observe(document.documentElement, {attribute
 function renderStart(){
   const el = document.getElementById("p-start");
   put(el, `<div class="card start-top">
-      <div class="intro"><h2>${START.title}</h2>
+      <div class="st-head"><div class="intro"><h2>${START.title}</h2>
       <p class="lead">${START.lead}</p></div>
-      <ol class="chain">${START.chain.map(([k,t,p], i) => `<li><button class="hit step" data-k="${k}"><span class="n">${i + 1}</span><span class="t">${t}</span><p>${p}</p><span class="more">Learn this ›</span></button></li>`).join("")}</ol>
-      ${rxLines([[START.example[0], START.example[1], ["CPI u"].concat(FED_HOT), FED_HOT_OUT]])}
+      <div class="st-ex">${rxLines([[START.example[0], START.example[1], ["CPI u"].concat(FED_HOT), FED_HOT_OUT]])}</div></div>
+      <ol class="chain">${START.chain.map(([k,t,p], i) => `<li><button class="hit step" data-k="${k}"><span class="n">${i + 1}</span><span class="t">${t}</span><span class="chev">›</span><p>${p}</p><span class="more">Learn this ›</span></button></li>`).join("")}</ol>
     </div>
-    <div><div class="sec-h"><h2>${START.qtitle}</h2><p>${START.qsub}</p></div>
+    <div class="basicsblk"><div class="sec-h"><h2>${START.qtitle}</h2><p>${START.qsub}</p></div>
       <div class="basics-grid">${START.groups.map(([g, qs]) => `<div class="qgroup"><h3>${g}</h3><div class="card rows qs">${qs.map(([k,q,a]) => `<button class="hit row" data-k="${k}"><span class="q">${q}</span><p>${a}</p><span class="chev">›</span></button>`).join("")}</div></div>`).join("")}</div>
     </div>
-    <div class="start-two">
-      <div><div class="sec-h"><h2>${START.wtitle}</h2></div><dl class="card words">${START.words.map(([w,d]) => `<div><dt>${w}</dt><dd>${d}</dd></div>`).join("")}</dl></div>
-      <div class="tabguide-wrap"><div class="sec-h"><h2>${START.ttitle}</h2></div><div class="card rows tabguide">${START.tabs.map(([k,t,d]) => `<button class="hit row" data-tab="${k}"><span class="t">${t}</span><p>${d}</p><span class="chev">›</span></button>`).join("")}</div></div>
-    </div>
+    <div class="tabguide-wrap"><div class="sec-h"><h2>${START.ttitle}</h2><p>Click one to open it.</p></div>
+      <div class="tabcards">${START.tabs.map(([k,t,d]) => `<button class="hit tabcard" data-tab="${k}"><span class="t">${t}</span><span class="chev">›</span><p>${d}</p></button>`).join("")}</div></div>
+    <div class="wordsblk"><div class="sec-h"><h2>${START.wtitle}</h2></div><dl class="card words">${START.words.map(([w,d]) => `<div><dt>${w}</dt><dd>${d}</dd></div>`).join("")}</dl></div>
     <p class="note">${START.tip}</p>`);
-  fitStart();
 }
 
 /* ---------- regime ---------- */
@@ -1557,9 +1590,9 @@ function renderCurve(){
   const card = ([k,t,moved,cause,b,a,now]) => `<button class="hit cv${now ? " now" : ""}" data-k="${k}"><svg viewBox="0 0 200 110" aria-hidden="true"><line class="base" x1="20" y1="94" x2="190" y2="94"/><polyline class="before" points="${b}"/><polyline class="after" points="${a}"/><text class="ax" x="30" y="107" text-anchor="middle">2Y</text><text class="ax" x="180" y="107" text-anchor="middle">30Y</text><text class="ax" x="8" y="14">yield ↑</text></svg><span class="t">${t}${now ? '<span class="pill">Since 30 Sep</span>' : '<span class="chev">›</span>'}</span><p class="moved">${moved}</p><p>${cause}</p><dl class="cvd"><dt>NQ higher, Jan to Sep</dt><dd>${of(CURVE_DATA[k].jan)}</dd><dt>NQ higher, since 1 Oct</dt><dd>${of(CURVE_DATA[k].oct)}</dd></dl></button>`;
   put(el, `<div><div class="sec-h"><h2>${CURVE.title}</h2><p>${CURVE.sub}</p></div>
     <div class="curve-now"><div class="card chart">${curveChart()}<p class="note">${CURVE.source}</p></div>
-    <button class="hit card nowbox" data-k="curve"><span class="lab">The 10Y minus 2Y spread</span><span class="big">${CURVE.spread}</span><p>${CURVE.read}</p><span class="chev">What the spread tells you ›</span></button></div></div>
-    <div><div class="sec-h"><h2>${N.title}</h2><p>${N.sub}</p></div>
-    <div class="card names">${N.parts.map(([h,p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>
+    <div class="curve-side"><button class="hit card nowbox" data-k="curve"><span class="lab">The 10Y minus 2Y spread</span><span class="big">${CURVE.spread}</span><p>${CURVE.read}</p><span class="chev">What the spread tells you ›</span></button>
+    <div class="card names"><h3 class="nm-t">${N.title}</h3>${N.parts.map(([h,p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div></div></div></div>
+    <div><div class="sec-h"><h2>The four moves</h2><p>${N.sub}</p></div>
     <div class="cvgrid"><span class="corner"></span>${N.cols.map(c => `<span class="ch">${c}</span>`).join("")}
       <span class="rh">${N.rows[0]}</span>${card(CURVES[0])}${card(CURVES[1])}
       <span class="rh">${N.rows[1]}</span>${card(CURVES[2])}${card(CURVES[3])}</div>
@@ -1742,7 +1775,16 @@ function wrapMark(root, h){
 }
 function applyMarks(root, scope){ if (FIXED || !root || !HL) return; HL.filter(h => h.s === scope).forEach(h => wrapMark(root, h)); }
 function unmark(id){ document.querySelectorAll(`mark.hl[data-h="${id}"]`).forEach(m => { const p = m.parentNode; while (m.firstChild) p.insertBefore(m.firstChild, m); m.remove(); p.normalize(); }); }
-function removeMark(id){ HL = HL.filter(h => h.id !== id); unmark(id); storeMarks(); }
+var UNDO = [];
+function scopeEl(sk){ if (sk.slice(0, 2) === "p-") return document.getElementById(sk); return sk === "d-" + openKey ? sheet : null; }
+function paintUndo(){ const u = document.getElementById("markundo"); if (u) u.disabled = !UNDO.length; }
+function removeMark(id, log){ const h = HL.find(x => x.id === id); HL = HL.filter(x => x.id !== id); unmark(id); if (log && h){ UNDO.push({a:"rm", hs:[h]}); paintUndo(); } storeMarks(); }
+function undoMark(){
+  const u = UNDO.pop(); if (!u) return;
+  if (u.a === "add"){ HL = HL.filter(x => x.id !== u.h.id); unmark(u.h.id); }
+  (u.hs || []).forEach(h => { HL.push(h); const el = scopeEl(h.s); if (el) wrapMark(el, h); });
+  paintUndo(); storeMarks();
+}
 function scopeOf(node){
   const el = node && (node.nodeType === 1 ? node : node.parentElement); if (!el) return null;
   const p = el.closest(".panel"); if (p && p.id && p.id.slice(0, 2) === "p-") return {el:p, key:p.id};
@@ -1758,10 +1800,11 @@ function addMark(range, sc){
   let o = 0, j = full.indexOf(t);
   while (j >= 0 && j < off){ o++; j = full.indexOf(t, j + 1); }
   if (!full.startsWith(t, off)) o = Math.max(0, o - 1);
-  const over = [...sc.el.querySelectorAll("mark.hl")].filter(m => range.intersectsNode(m)).map(m => m.dataset.h);
-  [...new Set(over)].forEach(id => { HL = HL.filter(h => h.id !== id); unmark(id); });
+  const over = [...new Set([...sc.el.querySelectorAll("mark.hl")].filter(m => range.intersectsNode(m)).map(m => m.dataset.h))];
+  const gone = HL.filter(h => over.includes(h.id));
+  over.forEach(id => { HL = HL.filter(h => h.id !== id); unmark(id); });
   const h = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), s: sc.key, t, o, at: Date.now()};
-  HL.push(h); wrapMark(sc.el, h); storeMarks();
+  HL.push(h); wrapMark(sc.el, h); UNDO.push({a:"add", h, hs:gone}); paintUndo(); storeMarks();
 }
 function wordAt(x, y){
   let node, off;
@@ -1857,7 +1900,7 @@ document.addEventListener("click", e => {
     const r = s.getRangeAt(0), s2 = scopeOf(r.commonAncestorContainer);
     if (s2 && s2.key === sc.key && r.toString().trim().length > 1){ addMark(r, sc); s.removeAllRanges(); return; }
   }
-  const m = e.target.closest("mark.hl"); if (m){ removeMark(m.dataset.h); return; }
+  const m = e.target.closest("mark.hl"); if (m){ removeMark(m.dataset.h, true); return; }
   const r = wordAt(e.clientX, e.clientY); if (r) addMark(r, sc);
 }, true);
 document.addEventListener("click", e => {
@@ -1870,6 +1913,8 @@ document.addEventListener("click", e => {
 });
 document.getElementById("markbtn").addEventListener("click", () => setMarking(!marking));
 document.getElementById("markdone").addEventListener("click", () => setMarking(false));
+document.getElementById("markundo").addEventListener("click", undoMark);
+document.addEventListener("keydown", e => { if (marking && (e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === "z"){ e.preventDefault(); undoMark(); } });
 document.getElementById("savedbtn").addEventListener("click", openSaved);
 document.addEventListener("keydown", e => { if (e.key === "Escape") escOpen = !drawer.hidden; }, true);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && marking && !escOpen) setMarking(false); });
@@ -1895,26 +1940,44 @@ function pager(t){
 }
 function renderAll(){ renderHead(); TABS.forEach(t => { RENDER[t](); pager(t); }); }
 /* after a tab change further down the page, bring the new tab's top up under the sticky bar */
-function fitStart(){
-  const c = document.querySelector("#p-start .start-top"), pn = document.getElementById("p-start");
-  if (!c || FIXED) return;
-  c.style.minHeight = ""; c.classList.remove("fill", "big", "tight");
-  if (pn.hidden || window.innerWidth <= 640) return;
-  const top = c.getBoundingClientRect().top + window.scrollY, room = window.innerHeight - top - 24;
-  const next = c.nextElementSibling;
-  if (next && c.offsetHeight + 22 + next.offsetHeight <= room) return;           // everything fits: nothing is cut
-  if (c.offsetHeight > room){                                                    // a short screen: tighten the card to end at the fold
-    c.classList.add("tight");
-    if (c.offsetHeight > room){ c.classList.remove("tight"); return; }
-  } else {                                                                       // a tall screen: larger type, then fill to the fold
-    c.classList.add("big");
-    if (c.offsetHeight > room) c.classList.remove("big");
-  }
-  c.classList.add("fill"); c.style.minHeight = room + "px";
+/* first screen: a section that would be cut at the bottom edge starts just below it instead */
+function foldTab(id){
+  const pn = document.getElementById("p-" + id); if (!pn) return;
+  pn.querySelectorAll("[data-fold]").forEach(e => { e.style.marginTop = ""; delete e.dataset.fold; });
+  if (FIXED || pn.hidden || window.innerWidth <= 640) return;
+  const fold = window.innerHeight, sy = window.scrollY, top0 = pn.getBoundingClientRect().top + sy;
+  const box = (e) => { const r = e.getBoundingClientRect(); return [r.top + sy, r.bottom + sy]; };
+  const stack = (e) => { if (e.matches(".card,.rows,table,ul,ol,dl") || e.children.length < 2) return false;
+    const cs = getComputedStyle(e), cols = (cs.gridTemplateColumns || "none").split(" ").length;
+    return cs.display === "block" || (cs.display === "flex" && cs.flexDirection === "column") || (cs.display === "grid" && cols === 1); };
+  const pick = (parent) => {
+    for (const k of parent.children){
+      if (k.hidden || !k.offsetHeight) continue;
+      const [top, bot] = box(k);
+      if (top >= fold) return null;                       // starts below the fold: nothing is cut
+      if (bot <= fold - 2) continue;                      // fully on screen
+      if (stack(k)){ const inner = pick(k); if (inner !== undefined) return inner; }
+      if (top - top0 < 40 || bot - top > fold * 0.85) return null;   // taller than a screen: it scrolls anyway
+      let t = k;
+      for (;;){
+        while (t.parentElement !== pn && t.parentElement.firstElementChild === t) t = t.parentElement;   // first in its block: move the whole block
+        const prev = t.previousElementSibling;
+        if (prev && prev.matches(".sec-h,h2,h3")) t = prev; else break;   // keep a heading with its section
+      }
+      const tt = box(t)[0];
+      if (fold - tt > fold * 0.3) return null;            // would leave too big a gap
+      return [t, fold - tt];
+    }
+    return undefined;
+  };
+  const hit = pick(pn); if (!hit) return;
+  const [t, gap] = hit, m = parseFloat(getComputedStyle(t).marginTop) || 0;
+  t.style.marginTop = (m + gap + 18) + "px"; t.dataset.fold = "1";
 }
-let fitQueued = false;
-window.addEventListener("resize", () => { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitStart(); }); });
-if (document.fonts) document.fonts.ready.then(fitStart);
+let foldQ = false;
+function queueFold(){ if (foldQ) return; foldQ = true; requestAnimationFrame(() => { foldQ = false; const b = document.querySelector('.tab[aria-selected="true"]'); if (b) foldTab(b.id.slice(4)); }); }
+window.addEventListener("resize", queueFold);
+if (document.fonts) document.fonts.ready.then(queueFold);
 function toTop(id){ const n = document.querySelector(".navrow"), p = document.getElementById("p-" + id);
   const y = p.getBoundingClientRect().top + window.scrollY - n.offsetHeight - 24; if (window.scrollY > y) window.scrollTo(0, Math.max(0, y)); }
 function goTab(id){
@@ -1931,7 +1994,7 @@ function showTab(id){
     document.getElementById("p-" + t).hidden = !on;
   });
   const ts = document.getElementById("tabsel"); if (ts && ts.value !== id) ts.value = id;
-  if (id === "start") fitStart();
+  queueFold();
   try { localStorage.setItem("rdcs3-tab", id); } catch(e){}
 }
 (function(){
@@ -1970,7 +2033,7 @@ function route(){
       const rb = ck.querySelector(".rulesblk");
       src.push([rb.querySelector("h2").textContent, from(rb.querySelector(".rules"), ck.querySelector(".foot"))]);
 
-      const NOSPLIT = "button,.row,.slot,.sec-h,.head,p,svg,h2,h3,h4,.wk,.cv,.blk,.rxlines,.rules>div,.clocknote,.rule-card,.cvgrid,.names,.whygrid,.flip,.asks";
+      const NOSPLIT = "button,.row,.slot,.sec-h,.head,p,svg,h2,h3,h4,.wk,.cv,.blk,.rxlines,.rules>div,.clocknote,.rule-card,.cvgrid,.names,.whygrid,.flip,.asks,.wordsblk,.basicsblk,.curve-side";
       const KEEP = ".wk,.sec-h,.hrow,.mnemo";
       const run = () => src.forEach(([name, root]) => {
         let inner, clones = [], n = 0;
