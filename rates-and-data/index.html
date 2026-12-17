@@ -566,15 +566,17 @@ mark.hl.flash{animation:hlflash 1.6s ease}
 /* the guided tour: a spotlight on one part of the page and a short card next to it */
 .tour{position:fixed;inset:0;z-index:40}
 .tour[hidden]{display:none}
-.tour-spot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,5,16,.66);outline:2px solid var(--hl-solid);outline-offset:2px;pointer-events:none;transition:top .2s ease,left .2s ease,width .2s ease,height .2s ease}
-.tour-card{position:fixed;width:min(380px,calc(100vw - 24px));background:var(--ink1);color:var(--body);border:1px solid var(--hair);border-radius:18px;padding:18px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:grid;gap:10px}
+.tour-spot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(8,5,16,.66);outline:2px solid var(--hl-solid);outline-offset:2px;pointer-events:none;transition:top .3s ease,left .3s ease,width .3s ease,height .3s ease}
+.tour-card{position:fixed;width:min(400px,calc(100vw - 24px));grid-template-rows:auto auto 1fr auto;background:var(--ink1);color:var(--body);border:1px solid var(--hair);border-radius:18px;padding:18px 20px 16px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:grid;gap:10px}
 .tour-card .tstep{font:600 13.5px/1.3 var(--sans);color:var(--orchid)}
 .tour-card h3{font:650 21px/1.25 var(--display);color:var(--paper);letter-spacing:-.01em}
 .tour-card p{font-size:16px;line-height:1.55}
-.tour-card .tnav{display:flex;align-items:center;gap:8px;margin-top:4px}
+.tour-card .tnav{display:flex;align-items:center;gap:8px;margin-top:4px;align-self:end}
 .tour-card .tskip{margin-right:auto;white-space:nowrap;border:0;background:none;color:var(--muted);font:600 15px/1 var(--sans);cursor:pointer;padding:8px 2px}
 .tour-card .tskip:hover{color:var(--paper)}
 .tour-card .pbtn{height:42px;padding:0 18px;font-size:15px}
+.tour-card .pbtn[hidden]{display:inline-flex;visibility:hidden}
+.tour-card .pbtn.next{min-width:84px;justify-content:center}
 .tour-dots{display:flex;gap:5px}
 .tour-dots i{width:6px;height:6px;border-radius:99px;background:var(--hair)}
 .tour-dots i.on{background:var(--lilac);width:16px}
@@ -2246,7 +2248,7 @@ const TOUR = [
   {t:["#rail [data-rsaved]", "#savedbtn"], h:"Your saved list", p:"Explainers you save and words you mark are kept here, on this device only."},
   {t:[".top .tzpick", "#themebtn"], h:"Your time, your theme", p:"Every time on the page shows in your time zone, with New York time next to it. Change the zone here, or switch between light and dark. You can replay this tour from How to use."}
 ];
-let tourAt = -1, tourFrom = null, tourBack = null;
+let tourAt = -1, tourFrom = null, tourBack = null, tourWide = false;
 const tourEl = document.getElementById("tour"), tourSpot = document.getElementById("tourspot"), tourCard = document.getElementById("tourcard");
 const seen = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden"; };
 function tourTargets(st){
@@ -2262,31 +2264,47 @@ function placeTour(){
   const box = els.reduce((b, el) => { const r = el.getBoundingClientRect(); return b ? {l:Math.min(b.l, r.left), t:Math.min(b.t, r.top), r:Math.max(b.r, r.right), b:Math.max(b.b, r.bottom)} : {l:r.left, t:r.top, r:r.right, b:r.bottom}; }, null) || {l:vw / 2, t:vh / 2, r:vw / 2, b:vh / 2};
   const sx = Math.max(4, box.l - pad), sy = Math.max(4, box.t - pad), sw = Math.min(vw - 8, box.r + pad) - sx, sh = Math.min(vh - 8, box.b + pad) - sy;
   tourSpot.style.cssText = `top:${sy}px;left:${sx}px;width:${sw}px;height:${sh}px`;
-  const cw = tourCard.offsetWidth, ch = tourCard.offsetHeight, gap = 16;
+  // one spot for the whole tour: the middle of the free page, clear of the side panel and of the explainer window
+  const cw = tourCard.offsetWidth, ch = tourCard.offsetHeight;
   let x, y;
-  if (sx + sw + gap + cw <= vw - 12){ x = sx + sw + gap; y = sy; }                 // right of it
-  else if (sx - gap - cw >= 12){ x = sx - gap - cw; y = sy; }                       // left of it
-  else if (sy + sh + gap + ch <= vh - 12){ x = sx; y = sy + sh + gap; }             // below
-  else if (sy - gap - ch >= 12){ x = sx; y = sy - gap - ch; }                       // above
-  else { x = (vw - cw) / 2; y = vh - ch - 12; }
+  if (vw <= 640){ x = (vw - cw) / 2; y = vh - ch - 12; }
+  else {
+    const left = railShown() ? rail.getBoundingClientRect().right : 0;
+    const right = vw >= 1100 ? vw - Math.min(620, vw) : vw;
+    x = right - left >= cw + 32 ? left + (right - left - cw) / 2 : left + (vw - left - cw) / 2;
+    // tablets: the explainer fills most of the screen, so the card waits at the bottom, under its top half
+    y = vw >= 1100 ? Math.round(vh * 0.6 - ch / 2) : vh - ch - 16;
+  }
   x = Math.min(Math.max(12, x), vw - cw - 12); y = Math.min(Math.max(12, y), vh - ch - 12);
-  tourCard.style.left = x + "px"; tourCard.style.top = y + "px";
+  tourCard.style.left = Math.round(x) + "px"; tourCard.style.top = Math.round(y) + "px";
+}
+function tourScroll(els){
+  // targets that never scroll (side panel, sticky bar, header) are read from the top of the page
+  if (els.some(el => el.closest(".rail,.navrow,.top"))) return 0;
+  const y0 = window.scrollY, vh = window.innerHeight, c = tourCard.getBoundingClientRect();
+  const t = Math.min(...els.map(el => el.getBoundingClientRect().top)) + y0 - 8, b = Math.max(...els.map(el => el.getBoundingClientRect().bottom)) + y0 + 8;
+  const l = Math.min(...els.map(el => el.getBoundingClientRect().left)), r = Math.max(...els.map(el => el.getBoundingClientRect().right));
+  const side = r <= c.left || l >= c.right;                       // next to the card, not under it
+  const room = side ? vh - 16 : c.top - 20;                       // where the target may end
+  const head = railShown() ? 16 : 76;                             // the sticky bar on phones
+  if (b <= room) return 0;                                        // fits with the page at the top
+  return Math.max(0, Math.min(b - room, t - head));
+}
+function tourCardHTML(i){
+  const st = TOUR[i], phone = !railShown();
+  return `<div class="tstep">Step ${i + 1} of ${TOUR.length}</div><h3 id="tourh">${st.h}</h3><p>${phone && st.pp ? st.pp : st.p}</p>
+    <div class="tnav"><button class="tskip" type="button" data-tour="end">${i === TOUR.length - 1 ? "Close" : "Skip"}</button><span class="tour-dots" aria-hidden="true">${TOUR.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</span>
+    <button class="pbtn" type="button" data-tour="back"${i ? "" : " hidden"}>Back</button><button class="pbtn next" type="button" data-tour="next">${i === TOUR.length - 1 ? "Done" : "Next"}</button></div>`;
 }
 function showTourStep(i){
   const prev = TOUR[tourAt];
   if (prev && prev.open && !(TOUR[i] && TOUR[i].open)) closeItem();
   tourAt = i; const st = TOUR[i];
   if (st.open && openKey !== st.open) openItem(st.open);
-  const phone = !railShown();
-  tourCard.innerHTML = `<div class="tstep">Step ${i + 1} of ${TOUR.length}</div><h3 id="tourh">${st.h}</h3><p>${phone && st.pp ? st.pp : st.p}</p>
-    <div class="tnav"><button class="tskip" type="button" data-tour="end">${i === TOUR.length - 1 ? "Close" : "Skip"}</button><span class="tour-dots" aria-hidden="true">${TOUR.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</span>
-    ${i ? `<button class="pbtn" type="button" data-tour="back">Back</button>` : ""}<button class="pbtn next" type="button" data-tour="next">${i === TOUR.length - 1 ? "Done" : "Next"}</button></div>`;
+  tourCard.innerHTML = tourCardHTML(i);
   const els = tourTargets(st);
-  if (els[0] && !st.open){
-    const r = els[0].getBoundingClientRect();
-    if (!railShown()) window.scrollTo(0, Math.max(0, r.top + window.scrollY - 90));      // phones: target near the top, card below it
-    else if (r.top < 70 || r.bottom > window.innerHeight - 20) els[0].scrollIntoView({block:"center"});
-  }
+  placeTour();
+  if (els.length && !st.open) window.scrollTo(0, tourScroll(els));
   placeTour(); requestAnimationFrame(placeTour); setTimeout(placeTour, 260);
   tourCard.querySelector('[data-tour="next"]').focus({preventScroll:true});
 }
@@ -2300,12 +2318,18 @@ function startTour(){
   if (tourFrom !== "regime") showTab("regime");
   window.scrollTo(0, 0);
   tourEl.hidden = false; document.body.style.overflow = "hidden";
+  tourWide = WIDE; if (WIDE) document.body.classList.remove("sheet-wide");     // the explainer opens at its normal width during the tour
+  tourCard.style.minHeight = "";
+  let tall = 0;
+  TOUR.forEach((_, i) => { tourCard.innerHTML = tourCardHTML(i); tall = Math.max(tall, tourCard.offsetHeight); });
+  tourCard.style.minHeight = tall + "px";
   showTourStep(0);
 }
 function endTour(){
   if (tourAt < 0) return;
   if (TOUR[tourAt].open) closeItem();
   tourAt = -1; tourEl.hidden = true; document.body.style.overflow = "";
+  if (tourWide) document.body.classList.add("sheet-wide");
   if (tourFrom && tourFrom !== "regime") showTab(tourFrom);
   window.scrollTo(0, 0);
   try { localStorage.setItem("pop-rd-tour", "1"); } catch(e){}
@@ -2326,6 +2350,15 @@ document.addEventListener("keydown", e => {
 }, true);
 window.addEventListener("resize", () => { if (tourAt >= 0) placeTour(); });
 document.getElementById("tourbtn2").addEventListener("click", startTour);
+
+/* first visit: the tour opens by itself, once. If this browser keeps no storage, it stays closed rather than opening every time */
+(function(){
+  if (FIXED) return;
+  let done = "1"; try { done = localStorage.getItem("pop-rd-tour"); if (done === null){ localStorage.setItem("pop-rd-tour-probe", "1"); localStorage.removeItem("pop-rd-tour-probe"); } } catch(e){ done = "1"; }
+  if (done) return;
+  const go = () => setTimeout(() => { if (tourAt < 0 && drawer.hidden) startTour(); }, 700);
+  if (document.readyState === "complete") go(); else window.addEventListener("load", go);
+})();
 
 /* the Highlighter pins to the top corner once the header scrolls away */
 if (!FIXED && "IntersectionObserver" in window){
