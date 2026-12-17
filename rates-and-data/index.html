@@ -349,6 +349,22 @@ h2{font:600 clamp(22px,2.2vw,27px)/1.2 var(--display);letter-spacing:-.02em;max-
 .plain{border-radius:14px;padding:18px 20px;background:var(--tint);border:1px solid var(--tint-line)}
 .plain h4{font:600 15.5px/1.3 var(--sans);color:var(--lilac);margin-bottom:6px}
 .plain p{font-size:17.5px;line-height:1.55;color:var(--paper)}
+.life{display:grid;gap:14px;padding:20px 22px}
+.life h4{margin:0}
+.lgrid{display:grid;gap:12px}
+.lcase{border-radius:12px;background:var(--ink1);border:1px solid var(--line);padding:14px 16px}
+.lcase .lh{display:flex;align-items:center;gap:8px;font:600 16.5px/1.3 var(--sans);color:var(--paper);margin-bottom:10px}
+.lcase .ar{display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 6px;border-radius:7px;font-size:12.5px}
+.lcase.up .ar{color:var(--up-fg);background:var(--up-bg);border:1px solid var(--up-line)}
+.lcase.down .ar{color:var(--down-fg);background:var(--down-bg);border:1px solid var(--down-line)}
+.lcase dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0}
+.lcase dt{font:600 14px/1.5 var(--sans);color:var(--muted);padding-top:1px;white-space:nowrap}
+.lcase dd{margin:0;font-size:16px;line-height:1.5;color:var(--body)}
+.life .ln{font-size:15.5px;color:var(--body)}
+.life .lmore{width:auto;justify-self:start;color:var(--lilac);font-weight:600;font-size:15px}
+.widebtn svg{width:18px;height:18px}
+body.sheet-wide .sheet{width:min(1120px,100%)}
+@media screen and (min-width:900px){ body.sheet-wide .lgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .basics{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:15.5px;color:var(--muted)}
 .basics .hit{width:auto;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--hover-line);color:var(--paper);font-size:15px;font-weight:600}
 .basics .hit:hover{border-color:var(--lilac);background:var(--hover)}
@@ -617,6 +633,9 @@ mark.hl.flash{animation:hlflash 1.6s ease}
   .since .row > :nth-child(6){grid-column:3;grid-row:1}
 }
 @media screen and (max-width:640px){
+  .widebtn{display:none}
+  .lcase dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .lcase dd + dt{margin-top:8px}
   body{font-size:16px}
   .top img,.wrap > .top img{height:46px}.top .vrule{display:none}
   .tools{flex:1 1 100%;margin-left:0}
@@ -837,6 +856,7 @@ const ITEMS = {
     links:[["US Treasury: daily yield curve rates","https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"]],
     rel:["y2","y10","curve"]},
   target:{kicker:"The basics", title:"The Fed's 2% target",
+    plain:"The Fed aims for prices rising about 2% a year, low and steady enough that people can plan their saving and borrowing. Core PCE is 3.3% now, well above that, which is why the Fed is still hiking.",
     blocks:[["What it is","The Fed aims for 2% inflation over time, measured by the PCE price index. It leans on core PCE to judge the trend because food and energy are noisy."],
             ["Why 2% and not zero","The Fed says 2% over the long run fits best with its two jobs: as many jobs as possible and stable prices. When people can count on low, steady inflation, they can plan their saving, borrowing and investing (Federal Reserve FAQ)."],
             ["Where we are","Core PCE is 3.3% (October), more than a point above target and up from 3.0% in August. The Fed hiked to 4.00-4.25% on 9 December, and its own forecast has core PCE at 3.3% for 2026."],
@@ -981,11 +1001,13 @@ const ITEMS = {
 
   /* ---------- explainers ---------- */
   duration:{kicker:"Explainer", title:"Why NQ moves more than ES",
+    plain:"Tech companies are valued on profits years away, so when interest rates rise, those future profits are worth less today. That is why NQ, full of tech, swings more than ES when yields move.",
     blocks:[["The idea","Tech companies are valued on profits that arrive years from now. Higher yields shrink what those future profits are worth today. Banks and energy, which weigh more in ES, can even gain from higher rates."],
             ["Our data","A normal day for NQ is a 1.04% move, for ES 0.72%. On payrolls days NQ moves 1.6 times a normal day."]],
     tv:[["CME_MINI:NQ1!","Nasdaq 100 futures"],["CME_MINI:ES1!","S&P 500 futures"]],
     rel:["y10","real","pain"]},
   speed:{kicker:"Explainer", title:"Speed beats level",
+    plain:"Markets cope with yields creeping up. A sudden jump in one day scares funds into selling all at once, so how fast yields move matters more than where they end up.",
     blocks:[["The idea","Markets can absorb a slow climb in yields. A sudden jump forces funds to cut risk all at once."],
             ["Examples","23 Sep: the 10Y rose 15bp in one day (Treasury data) after a weak 5-year auction and the Nasdaq fell 1.13%. 10 Nov: the 2Y jumped 17bp on a hot October CPI (Treasury data)."],
             ["Rule of thumb (our read)","Pay attention when the 10Y moves more than about 10bp in a day. That's well over twice a normal day (3.8bp in our data)."]],
@@ -995,11 +1017,13 @@ const ITEMS = {
             ["Now","The 10-year real yield is 2.77% (Treasury, 15 Dec), down from 2.93% on 30 Sep. Still a heavy headwind for long-duration tech and for gold."]],
     fred:[["DFII10","10-year real yield (TIPS)"]], tv:[["COMEX:GC1!","Gold futures"]], rel:["y10","duration","breakeven"]},
   termprem:{kicker:"Explainer", title:"Term premium",
+    plain:"The extra pay investors want for lending to the government for many years instead of a few. When deficits grow or inflation feels uncertain, they ask for more, and long-term rates rise even if the Fed does nothing.",
     blocks:[["What it is","The extra yield investors demand for holding long bonds instead of rolling short ones."],
             ["What drives it","Deficits, heavy bond supply, uncertainty about inflation, and weak auctions. It pushes the 10Y and 30Y up without the Fed doing anything, which steepens the curve."],
             ["Where you see it","Auction tails. The New York Fed also publishes a model estimate of the term premium."]],
     rel:["auctions","bearsteep","y30"]},
   pain:{kicker:"Explainer", title:"Who hurts most when rates rise",
+    plain:"When rates go up, the companies that borrow the most or count on far-off profits feel it first: small companies, then tech. Banks and energy firms cope better.",
     blocks:[["Ranking (our read)","Small caps first, because many carry floating-rate debt. NQ next, because of long-duration growth. ES last, because banks and energy soften the hit."],
             ["Our data on Fed days","RTY averaged −0.38% and closed up on 41% of Fed days (17 meetings). ES closed up on 29% and NQ on 65%. The ranking above is about a lasting rise in rates, not one Fed day."]],
     tv:[["CME_MINI:RTY1!","Russell 2000 futures"],["CME_MINI:NQ1!","Nasdaq 100 futures"],["CME_MINI:ES1!","S&P 500 futures"]],
@@ -1400,6 +1424,85 @@ const RULES = [["The surprise moves it, not the number","Every print is judged a
   ["Dollar up plus yields up is risk off","Together they tighten money everywhere. The dollar index rose from 100.4 to 100.6 in late September to 106.01 on 16 Dec (TradingView)."]];
 
 /* ---------- poster (the 1920 x 1080 picture) ---------- */
+/* "In plain words" box at the top of each explainer: what it is, then what a higher or lower reading means for you and for stocks.
+   u = the number comes in higher, d = lower. Each: [label, for you, for stocks]. n = an extra line under both. */
+const LIFE = {
+  payrolls:{w:"The monthly jobs report: how many jobs US employers added, the share of people who want work and can't find it (the unemployment rate) and how fast pay is rising. It is the best monthly check on whether people are working and earning.",
+    u:["More jobs than expected","Jobs are easier to find and pay keeps rising. The catch: busy workers spend more, which can keep prices and loan rates high.","Today strong jobs let the Fed stay tight, so yields rise and NQ tends to fall. In calmer times strong jobs simply mean healthy profits."],
+    d:["Fewer jobs than expected","Hiring slows, raises shrink and jobs feel less safe. The upside: the Fed may cut, so loans get cheaper later.","A small miss can lift stocks on hopes of Fed cuts. A big miss reads as a recession warning: on 4 Dec, −6K jobs sank NQ 2.59%."],
+    n:"The unemployment rate moves the other way: a higher rate means more people can't find work."},
+  cpi:{w:"The price tag on everyday life: how much more groceries, rent, fuel, clothes and services cost than a year ago. At 3.7%, what cost $100 a year ago costs $103.70 now. Core CPI leaves out food and energy, which jump around, to show the trend.",
+    u:["Hotter than expected","Your money buys less, and bills rise faster than most pay. Mortgages, car loans and cards stay expensive because the Fed keeps rates high.","The Fed has to stay tight, yields jump and stocks fall, tech (NQ) most. NQ closed lower on all 4 hot inflation prints since 1 October."],
+    d:["Cooler than expected","Prices still rise, just more slowly, so pay goes further. Fed cuts and cheaper loans come closer.","Yields fall and stocks usually rise, growth stocks most, because cheaper money comes closer."],
+    n:"Lower inflation does not mean prices fall. It means they rise more slowly."},
+  fed:{w:"Eight times a year the Federal Reserve sets its interest rate, the base for almost every loan in the US. Then the chair explains the decision at a press conference, and that talk often moves markets more than the decision itself.",
+    u:["A hike, or hints of more hikes","Mortgages, car loans and credit cards cost more, and savings accounts pay more. Spending slows, which is the point: it cools prices.","Higher rates make future profits worth less, so stocks usually fall, tech most. A hike everyone expected can pass quietly: NQ closed higher on the day of the 9 Dec hike."],
+    d:["A cut, or hints of cuts","Loans get cheaper over the following months and savings pay less. People with card debt or variable-rate loans feel it first.","Usually a lift, because money gets cheaper. If the Fed cuts because the economy is in trouble, stocks can fall anyway."]},
+  ism:{w:"Monthly surveys asking purchasing managers at factories and service firms whether orders, hiring and the prices they pay are going up or down. Above 50 means business is growing, below 50 means it is shrinking. They come out before the official numbers.",
+    u:["Stronger than expected","Firms are busy and hiring. Watch the prices part: what firms pay today often shows up in shop prices later.","Good for profits, but in today's inflation fight a hot survey, above all its prices part, lifts yields and weighs on NQ."],
+    d:["Weaker than expected","Firms order less and hire less. If it lasts, layoffs can follow.","Yields usually fall. Stocks can cheer the chance of Fed cuts or worry about growth, depending on how weak it is."]},
+  ppi:{w:"What businesses charge each other before goods reach the shop: raw materials, transport, wholesale. It is inflation one step earlier in the chain, so it hints at the next CPI.",
+    u:["Hotter than expected","Companies pay more and usually pass part of it on, so shop prices can climb in the months after.","Traders read it as a warning for CPI and PCE, so yields rise and stocks fall. On 15 Dec a hot PPI sent NQ down 0.86%."],
+    d:["Cooler than expected","Cost pressure eases, so shop prices may calm down later. Cheaper fuel is often the reason.","Usually a lift through lower yields, though PPI moves bonds more than stocks."]},
+  pce:{w:"The Fed's own inflation gauge. Like CPI it tracks what consumers pay, but it covers more, such as healthcare paid by employers and the government. The Fed's 2% goal is set on core PCE, which is 3.3% now.",
+    u:["Hotter than expected","Prices run further above the Fed's goal, so rates stay high longer: mortgages, loans and cards stay expensive.","Yields rise and NQ tends to fall. Surprises are small, though, because CPI and PPI already give most of it away."],
+    d:["Cooler than expected","Inflation moves toward the Fed's goal, and cheaper borrowing comes closer.","Yields ease and stocks usually rise, growth stocks most."]},
+  retail:{w:"How much Americans spent in shops, online and in restaurants last month. Shoppers drive most of the US economy, so this is a quick check on its engine.",
+    u:["Stronger than expected","People are spending, so shops hire and firms earn more. Strong demand can also keep prices rising.","Good for company sales, but today it can lift yields because the Fed sees less reason to ease. ES often shrugs; NQ feels the yields more."],
+    d:["Weaker than expected","People are holding back, often because money is tight. Shops and restaurants feel it first.","Yields fall. A small miss can help stocks through Fed hopes; a big one raises recession fears."]},
+  auctions:{w:"The US government borrows by selling new Treasury bonds every month. Each auction shows how keen investors are to lend to it. Weak demand means the government, and then everyone else, has to pay more to borrow.",
+    u:["Weak demand, yields jump","Mortgage and loan rates are priced off Treasuries, so they climb too.","Stocks fall, tech most. On 23 Sep a weak 5-year auction sent the 10Y up 15bp and the Nasdaq down 1.13%."],
+    d:["Strong demand, yields ease","Borrowing costs settle, mortgage rates included.","Calm: yields slip and stocks usually hold up or rise."]},
+  jolts:{w:"How many jobs are open and how many people quit. It looks two months back, so it's late, but it shows how hard firms are fighting for workers.",
+    u:["More openings and quits","Workers have choices, so switching jobs pays and wages rise. That wage push can feed prices.","Reads as a tight job market: yields tick up and stocks can dip. It is rarely a big mover."],
+    d:["Fewer openings and quits","Fewer jobs on offer, and people stay put. Raises get harder to win.","Yields ease. Usually a small effect on stocks."]},
+  gdp:{w:"The size of the whole US economy: everything produced and sold over the last three months. Growth means more output, more jobs and more income.",
+    u:["Faster growth than expected","A growing economy means more jobs and pay. Too hot, though, and prices and rates stay high.","Yields rise a little. Stocks often barely react, because jobs, spending and surveys already showed it."],
+    d:["Slower growth, or a fall","Business slows down. Two quarters of falling output in a row is a common rule of thumb for a recession.","Yields fall. When growth stalls, stocks worry more about profits than they cheer cheaper money."]},
+  claims:{w:"How many people signed up for unemployment benefits last week. It's the fastest read on layoffs, out every Thursday.",
+    u:["More people file","More layoffs. If the rise lasts for weeks, finding work gets harder.","One week rarely matters. A climb that lasts is an early recession alarm, and since November weak jobs data has hurt stocks."],
+    d:["Fewer people file","Few layoffs: jobs look safe for now.","Yields tick up because the job market looks firm. Stocks usually barely move."]},
+  umich:{w:"A University of Michigan survey of how Americans feel about money and what inflation they expect. Expectations matter: people who expect higher prices ask for higher pay and buy sooner.",
+    u:["Higher expected inflation","People brace for higher prices, which can help make them come true. The Fed takes it as a warning.","Yields rise and stocks dip, because the Fed may lean harder against inflation."],
+    d:["Lower expected inflation","People expect calmer prices, which helps the Fed bring inflation down.","Yields ease and stocks usually rise."]},
+  oil:{w:"The price of crude oil, which feeds into gas, heating, shipping and plane tickets. It isn't a data release, but it moves inflation and so moves bonds.",
+    u:["Oil up","Gas, heating and travel cost more, and inflation readings rise with them.","Yields rise and stocks fall, though energy companies gain, which cushions ES."],
+    d:["Oil down","Cheaper fuel leaves more money for everything else.","Usually good through cooler inflation. If oil falls because demand is weak, stocks can fall with it, as on 15 Dec."]},
+  war:{w:"When a war or an attack makes headlines, money rushes to what feels safe: US Treasuries, the dollar and gold.",
+    u:["A shock hits","Fuel can jump if oil supply is at risk, and savings in stocks drop for a while.","Stocks fall. Treasury yields usually fall as money hides in bonds, but if oil spikes, yields can rise instead."],
+    d:["Calm returns","Prices and markets settle down.","Stocks recover and yields drift back up."], nodir:true},
+  fedspeak:{w:"Between meetings, Fed officials give speeches and interviews. Their hints about the next rate move can shift markets as much as data does.",
+    u:["Sounds tougher: more hikes","Loans and mortgages are likely to stay expensive for longer.","The 2-year yield jumps first, and stocks fall, tech above all."],
+    d:["Sounds softer: cuts sooner","Cheaper borrowing comes closer.","Yields fall and stocks usually rise."]},
+  y2:{w:"What the US government pays to borrow for two years. It follows what traders think the Fed will do over the next two years, so it reacts first to inflation and jobs news.",
+    u:["The 2Y rises","Short-term borrowing costs more: credit cards, car loans and adjustable rates follow. Savings and money-market funds pay more.","The market expects more Fed hikes. Everything feels it, small companies with floating-rate debt most."],
+    d:["The 2Y falls","Short-term loans should get cheaper over time, and savings pay a bit less.","Traders expect cuts. Good for stocks if inflation is cooling, a warning if it is fear of a slump."]},
+  y3:{w:"What the US government pays to borrow for three years. It tracks where the Fed's rate goes over the whole cycle and mostly moves with the 2Y.",
+    u:["The 3Y rises","Loans over a few years, like car loans, cost more.","The market expects rates to stay high for longer, which weighs on stocks."],
+    d:["The 3Y falls","Medium-term loans get cheaper.","Helps stocks if inflation is cooling, a warning if growth is."]},
+  y5:{w:"What the US government pays to borrow for five years. It shows where traders think rates settle once the Fed is done, plus the inflation they expect.",
+    u:["The 5Y rises","Five-year loans and fixed savings rates go up; car loans and some mortgages follow.","Rates look set to stay high for years, not months, which weighs on what stocks are worth."],
+    d:["The 5Y falls","Medium-term borrowing gets cheaper.","Usually helps stocks, unless it falls on fear of a slowdown."]},
+  y10:{w:"What the US government pays to borrow for ten years. It's the base rate for the whole market: mortgages, company loans and what stocks are worth all key off it.",
+    u:["The 10Y rises","Mortgage rates rise with it, so buying a home costs more each month.","Future profits are worth less today, so stocks fall and tech (NQ) falls hardest."],
+    d:["The 10Y falls","Mortgage rates ease, so a home gets a bit cheaper to finance.","Usually good for stocks. Not in December: the 10Y fell on growth worries and NQ fell with it."]},
+  y30:{w:"What the US government pays to borrow for thirty years. It shows how much investors trust US finances and inflation over decades.",
+    u:["The 30Y rises","Long-term borrowing costs more, mortgages included, and it can signal worry about US debt.","Stocks wobble, especially when a weak 30-year auction drives the jump."],
+    d:["The 30Y falls","Long-term borrowing gets cheaper.","Usually calmer for stocks."]},
+  breakeven:{w:"The inflation rate bond investors are betting on for the next five years, read from the gap between normal and inflation-protected Treasuries. At 2.03%, they bet inflation falls back near the Fed's 2% goal.",
+    u:["Investors expect more inflation","They expect prices to keep rising fast, so rates are likely to stay high.","Yields rise and NQ tends to fall."],
+    d:["Investors expect less inflation","They expect calmer prices ahead.","Usually helps stocks, unless it falls because growth is weakening."]},
+  curve:{u:["The gap widens (steeper)","Banks earn more on long loans than they pay on short deposits, so credit tends to flow more easily.","It depends why. Long yields rising on debt or inflation fears hurts stocks; short yields falling on Fed cuts helps them."],
+    d:["The gap shrinks (flatter)","Banks earn less on lending and can get stingier with credit.","Often a late-cycle sign: the Fed holds short rates up while growth slows. Below zero (inverted) has often come before recessions."],
+    n:"The Yield curve tab shows all four moves and what stocks did in each."},
+  dollar:{w:"How strong the US dollar is against other big currencies, mostly the euro. A strong dollar buys more abroad.",
+    u:["The dollar rises","Trips abroad and imports get cheaper for Americans. Elsewhere, US goods and dollar debts cost more.","It trims what big US tech earns overseas and tightens money worldwide, so it weighs on stocks."],
+    d:["The dollar falls","Imports and trips abroad cost Americans more.","Usually a tailwind for big US companies that sell abroad."]},
+  real:{w:"The yield left after expected inflation: what a safe bond really earns. At 2.77% on the 10-year, safe bonds pay well above inflation.",
+    u:["Real yields rise","Saving in safe bonds pays more after inflation.","Stocks and gold face stiffer competition, so they usually fall, tech most."],
+    d:["Real yields fall","Safe savings earn less after inflation.","Stocks and gold look more attractive."]}
+};
+
 const POSTER = {
   title: "How yields and US data move the market",
   asof: "Data to 15-16 Dec 2026 · BLS, BEA, Census, S&P Global, Fed, US Treasury, Yahoo, TradingView",
@@ -1698,10 +1801,18 @@ function tickBlock(title, list, fred){
   if (!list || !list.length) return "";
   return `<div class="blk"><h4>${title}</h4>${list.map(([c,d]) => `<div class="tick"><code>${esc(c)}</code><span>${d}${fred ? ` · <a href="https://fred.stlouisfed.org/series/${c}" target="_blank" rel="noopener">open</a>` : ""}</span><button class="copy" data-copy="${esc(c)}">Copy</button></div>`).join("")}</div>`;
 }
+function lifeBox(k, it){
+  let lk = k, lf = LIFE[k], head = "In plain words";
+  if (!lf && it.since && it.rel) { lk = it.rel.find(r => LIFE[r]); lf = LIFE[lk]; if (lf) head = `In plain words: ${ITEMS[lk] ? ITEMS[lk].title : ""}`; }
+  if (!lf) return it.plain ? `<div class="plain"><h4>In plain words</h4><p>${it.plain}</p></div>` : "";
+  const what = lf.w || (lk === k ? it.plain : "") || "";
+  const side = ([l, you, st], dir) => `<div class="lcase ${dir}"><div class="lh">${lf.nodir ? "" : `<span class="ar">${dir === "up" ? "▲" : "▼"}</span>`}${l}</div><dl><dt>For you</dt><dd>${you}</dd><dt>For stocks</dt><dd>${st}</dd></dl></div>`;
+  return `<div class="plain life"><h4>${head}</h4>${what ? `<p class="lw">${what}</p>` : ""}<div class="lgrid">${side(lf.u, "up")}${side(lf.d, "down")}</div>${lf.n ? `<p class="ln">${lf.n}</p>` : ""}${lk !== k ? `<button class="hit lmore" data-k="${lk}">All about ${ITEMS[lk].title} ›</button>` : ""}</div>`;
+}
 function openItem(k){
   const it = ITEMS[k]; if (!it) return;
-  let h = `<div class="sheet-h"><div><div class="kick">${it.kicker}</div><h3 id="d-title">${it.title}</h3></div><div class="shtools">${saveBtn(k)}<button class="close" data-close aria-label="Close">×</button></div></div>`;
-  if (it.plain) h += `<div class="plain"><h4>In plain words</h4><p>${it.plain}</p></div>`;
+  let h = `<div class="sheet-h"><div><div class="kick">${it.kicker}</div><h3 id="d-title">${it.title}</h3></div><div class="shtools">${saveBtn(k)}${wideBtn()}<button class="close" data-close aria-label="Close">×</button></div></div>`;
+  h += lifeBox(k, it);
   if (it.basics && it.basics.length) h += `<div class="basics"><span>New to this? Start with</span>${it.basics.filter(r => ITEMS[r]).map(r => `<button class="hit" data-k="${r}">${QUESTION[r] || ITEMS[r].title} ›</button>`).join("")}</div>`;
   if (it.release){
     h += `<div class="meta">${pips(it.pips)}<span>Next: <b>${it.next}${it.nextT ? ", " + it.nextT : ""}</b></span></div>`;
@@ -1737,6 +1848,7 @@ document.addEventListener("click", e => {
     try { navigator.clipboard.writeText(txt).then(done, fallback); } catch(err){ fallback(); }
     return;
   }
+  if (e.target.closest("[data-wide]")) return setWide(!WIDE);
   if (e.target.closest("[data-close]")) return closeItem();
   const f = e.target.closest("[data-f]");
   if (f){ filter = f.dataset.f; renderData(); pager("data"); return; }
@@ -1822,6 +1934,16 @@ function wordAt(x, y){
   const box = r.getBoundingClientRect();
   if (x < box.left - 3 || x > box.right + 3 || y < box.top - 3 || y > box.bottom + 3) return null;
   return r;
+}
+const WIDE_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-7 7"/><path d="M10 20H4v-6"/><path d="M4 20l7-7"/></svg>';
+const WIDE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M4 14h6v6"/><path d="M10 14l-7 7"/></svg>';
+let WIDE = false; try { WIDE = localStorage.getItem("pop-rd-wide") === "1"; } catch(e){}
+document.body.classList.toggle("sheet-wide", WIDE);
+function wideBtn(){ return `<button class="close widebtn" type="button" data-wide aria-pressed="${WIDE}" aria-label="${WIDE ? "Make this window narrower" : "Make this window wider"}" title="${WIDE ? "Narrower" : "Wider"}">${WIDE ? WIDE_OFF : WIDE_ON}</button>`; }
+function setWide(on){
+  WIDE = on; document.body.classList.toggle("sheet-wide", on);
+  try { localStorage.setItem("pop-rd-wide", on ? "1" : "0"); } catch(e){}
+  const b = sheet.querySelector("[data-wide]"); if (b) b.outerHTML = wideBtn();
 }
 function saveBtn(k){ const on = SAVED.includes(k); return `<button class="bm" type="button" data-save="${k}" aria-pressed="${on}">${BOOK(on)}<span>${on ? "Saved" : "Save"}</span></button>`; }
 function paintTools(){
