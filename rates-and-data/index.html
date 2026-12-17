@@ -109,7 +109,7 @@ h1{font:650 clamp(32px,4vw,48px)/1.05 var(--display);letter-spacing:-.03em;margi
 /* surfaces */
 .panel{display:flex;flex-direction:column;gap:30px}
 .card{background:var(--card);border:1px solid var(--hair);border-radius:18px}
-:root[data-theme=light] .card,:root[data-theme=light] .cv{box-shadow:0 1px 2px rgba(22,17,31,.04)}
+:root[data-theme=light] .card,:root[data-theme=light] .cv,:root[data-theme=light] .why{box-shadow:0 1px 2px rgba(22,17,31,.04)}
 .sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:14px}
 h2{font:600 clamp(22px,2.2vw,27px)/1.2 var(--display);letter-spacing:-.02em;max-width:52ch}
 .sec-h p{color:var(--muted);font-size:15.5px}
@@ -208,6 +208,35 @@ h2{font:600 clamp(22px,2.2vw,27px)/1.2 var(--display);letter-spacing:-.02em;max-
 .cv .t{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:17px}
 .cv p{color:var(--body);font-size:15.5px}
 .cv.now{border-color:var(--lilac);box-shadow:0 0 0 1px var(--lilac) inset}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;padding:22px 26px;margin-bottom:22px}
+.names h3{font:600 16px/1.3 var(--sans);color:var(--lilac);margin-bottom:6px}
+.names p{font-size:16.5px;line-height:1.55;color:var(--body)}
+.names b{color:var(--paper)}
+.cvgrid{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:12px 16px}
+.cvgrid .ch{font:600 15px/1.3 var(--sans);color:var(--muted);align-self:end;padding:0 4px 2px}
+.cvgrid .rh{font:600 16px/1.35 var(--sans);color:var(--paper);align-self:center}
+.cvgrid .cv{grid-template-columns:minmax(140px,190px) minmax(0,1fr);column-gap:20px;row-gap:6px}
+.cvgrid .cv svg{grid-row:1 / span 4;align-self:start}
+.cvgrid .cv > :not(svg){grid-column:2}
+.cv .moved{color:var(--paper);font-weight:500}
+.cvd{display:grid;grid-template-columns:auto auto;justify-content:start;gap:3px 16px;font-size:14.5px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.cvd dt{color:var(--muted)}
+.cvd dd{margin:0;font-weight:600;color:var(--paper);font-variant-numeric:tabular-nums}
+.cvnote{margin:10px 0 0}
+.whygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.why{padding:18px 22px;display:grid;gap:8px;align-content:start;border:1px solid var(--hair);border-radius:18px;background:var(--card)}
+.why:hover{border-color:var(--hover-line)}
+.why .t{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:17px;color:var(--paper)}
+.why p{color:var(--body);font-size:15.5px}
+.flip{padding:22px 26px;margin-bottom:18px}
+.flip h3,.asks h3{font:600 19px/1.3 var(--display);letter-spacing:-.01em;margin-bottom:8px}
+.flip > p{color:var(--body);max-width:860px}
+.flip table{width:100%;max-width:760px;margin:14px 0 10px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.flip tr.em td{font-weight:700;color:var(--paper)}
+.asks{padding:20px 26px;display:grid;gap:8px}
+.asks p{color:var(--body)}
+.asks b{color:var(--paper)}
+.lnk{display:inline;width:auto;color:var(--lilac);font-weight:600;padding:0}
 
 /* data tab */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -314,6 +343,7 @@ h2{font:600 clamp(22px,2.2vw,27px)/1.2 var(--display);letter-spacing:-.02em;max-
 .stats{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numeric:tabular-nums}
 .stats th{font:600 14px/1.2 var(--sans);color:var(--muted);text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
 .stats th:first-child,.stats td:first-child{text-align:left}
+.stats.txt th,.stats.txt td{text-align:left;vertical-align:top;padding-right:12px}
 .stats td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
 .stats .big{font-weight:700;color:var(--lilac)}
 .tick{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
@@ -386,7 +416,7 @@ body.mode-print .printpages{display:block}
 .ppage .two > .clocknote{margin-top:0}
 .ppage .regime-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
 .ppage .start-two{grid-template-columns:minmax(0,1fr)}
-.ppage .tally .card{background:#10091f}
+.ppage .tally .card,.ppage .cvgrid .cv,.ppage .why,.ppage .names,.ppage .flip,.ppage .asks{background:#10091f}
 .ppage .chain .more{display:none}
 .ppage .start-top{padding:22px 28px;gap:14px}
 .ppage .start-top .lead{max-width:none}
@@ -401,6 +431,12 @@ body.mode-print .printpages{display:block}
   .chain{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .chain li::after{display:none}
   .curves{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cvgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cvgrid .corner,.cvgrid .ch{display:none}
+  .cvgrid .rh{grid-column:1 / -1;margin-top:8px}
+  .cvgrid .cv{grid-template-columns:minmax(0,1fr)}
+  .cvgrid .cv svg{grid-row:auto;max-width:260px}
+  .cvgrid .cv > :not(svg){grid-column:auto}
   .rules{grid-template-columns:minmax(0,1fr)}
   .ylist .head,.dlist .head,.since .head{display:none}
   .ylist .row{grid-template-columns:56px minmax(0,1fr) auto 14px}
@@ -430,6 +466,9 @@ body.mode-print .printpages{display:block}
   .wrap > .key{gap:6px 18px;font-size:14px;margin-top:14px}
   .navrow{margin-top:16px;margin-bottom:22px;padding-top:8px;padding-bottom:4px}
   .curves{grid-template-columns:minmax(0,1fr)}
+  .cvgrid,.whygrid,.names{grid-template-columns:minmax(0,1fr)}
+  .names{gap:16px;padding:18px 20px}
+  .flip,.asks{padding:18px 20px}
   .chain,.words{grid-template-columns:minmax(0,1fr)}
   .chain{gap:10px}
   .chain .step{grid-template-columns:32px minmax(0,1fr);gap:2px 14px;padding:14px 16px}
@@ -501,10 +540,20 @@ body.mode-print .printpages{display:block}
 const META = {
   short: "16 December 2026",
   updated: "16 Dec 2026, after the US close",
-  sources: "Sources: event-day stats are our data (bot/quant.py: Yahoo daily closes for ^GSPC, ^NDX, ^RUT, ^TNX and ^FVX on TradingView calendar dates, last two years, run 16 Dec 2026 on closes to 15 Dec; release dates from 16 Oct to 29 Nov come from the official BLS, BEA, Census, Fed, ISM and UMich schedules because the TradingView quota was used up that day). Yields: US Treasury daily par yield curve, 15 Dec 2026 (FRED's data service failed on 16 Dec; its DGS series carry these Treasury yields). Releases: BLS, BEA, Census, S&P Global and the Federal Reserve as dated in each drawer, with forecasts from the TradingView economic calendar. Impact dots, rankings and curve reads are our judgment. Analysis and journaling, not financial advice."
+  sources: "Sources: event-day stats are our data (bot/quant.py: Yahoo daily closes for ^GSPC, ^NDX, ^RUT, ^TNX and ^FVX on TradingView calendar dates, last two years, run 16 Dec 2026 on closes to 15 Dec; release dates from 16 Oct to 29 Nov come from the official BLS, BEA, Census, Fed, ISM and UMich schedules because the TradingView quota was used up that day). Yields: US Treasury daily par yield curve, 15 Dec 2026 (FRED's data service failed on 16 Dec; its DGS series carry these Treasury yields). Curve-day counts: our data (curve_shapes.py: Treasury 2Y and 30Y with Yahoo closes of ^NDX and ^GSPC, 2 Jan to 16 Dec 2026). Releases: BLS, BEA, Census, S&P Global and the Federal Reserve as dated in each drawer, with forecasts from the TradingView economic calendar. Impact dots, rankings and curve reads are our judgment. Analysis and journaling, not financial advice."
 };
 
 const FED_HOT = ["2Y uu","10Y u","USD u"], FED_HOT_OUT = ["NQ dd","ES d"];
+/* the four curve moves. Counts from curve_shapes.py (curve-shapes-2026-12-16.json): [days, NQ higher, average NQ day] */
+const CURVE_DATA = {
+  bearsteep:{jan:[14,6,"−0.47%"], oct:[5,4,"+0.71%"]},
+  bearflat: {jan:[37,15,"−0.40%"], oct:[7,6,"+1.10%"]},
+  bullsteep:{jan:[28,20,"+0.56%"], oct:[12,2,"−2.42%"]},
+  bullflat: {jan:[17,8,"+0.09%"], oct:[6,3,"+0.97%"]}
+};
+const CURVE_NOTE = "Our count: US Treasury daily par yields (2Y, 30Y) and Yahoo closes of ^NDX, close to close, 2 Jan to 16 Dec 2026. A day counts when both yields moved the same way, or one held still, and the 30Y minus 2Y gap changed by 2bp or more. Days next to a bond market holiday are left out.";
+function CURVE_TABLE(k){ const d = CURVE_DATA[k];
+  return {head:["Period","Days","NQ higher","Average NQ day"], rows:[["Jan to Sep 2026", String(d.jan[0]), String(d.jan[1]), d.jan[2]],["1 Oct to 16 Dec", String(d.oct[0]), String(d.oct[1]), d.oct[2]]], note:CURVE_NOTE}; }
 const STATS = {"ES":{"normal":0.72,"unit":"%","ev":{"CPI":{"n":23,"avg":-0.12,"x":1.2,"up":48,"next":0.36},"Core PCE":{"n":23,"avg":0.19,"x":0.9,"up":52,"next":-0.01},"PPI":{"n":23,"avg":0.16,"x":1.0,"up":65,"next":0.27},"Payrolls":{"n":22,"avg":-0.5,"x":1.6,"up":45,"next":0.0},"Fed decision":{"n":17,"avg":-0.34,"x":0.9,"up":29,"next":0.07},"Retail sales":{"n":24,"avg":-0.26,"x":0.9,"up":29,"next":-0.09},"ISM mfg":{"n":24,"avg":0.05,"x":0.9,"up":62,"next":0.26},"GDP":{"n":23,"avg":0.1,"x":0.7,"up":48,"next":0.13},"JOLTS":{"n":23,"avg":0.23,"x":1.0,"up":57,"next":0.43},"Jobless claims":{"n":97,"avg":-0.15,"x":1.0,"up":52,"next":-0.1},"UMich":{"n":24,"avg":0.03,"x":1.2,"up":50,"next":0.47}}},"NQ":{"normal":1.04,"unit":"%","ev":{"CPI":{"n":23,"avg":-0.03,"x":1.1,"up":65,"next":0.49},"Core PCE":{"n":23,"avg":0.22,"x":0.8,"up":65,"next":-0.0},"PPI":{"n":23,"avg":0.09,"x":0.9,"up":48,"next":0.19},"Payrolls":{"n":22,"avg":-0.53,"x":1.6,"up":59,"next":0.08},"Fed decision":{"n":17,"avg":-0.22,"x":0.8,"up":65,"next":0.11},"Retail sales":{"n":24,"avg":-0.34,"x":0.7,"up":38,"next":-0.07},"ISM mfg":{"n":24,"avg":0.09,"x":1.0,"up":62,"next":0.39},"GDP":{"n":23,"avg":0.12,"x":0.8,"up":65,"next":0.1},"JOLTS":{"n":23,"avg":0.48,"x":1.0,"up":70,"next":0.42},"Jobless claims":{"n":97,"avg":-0.25,"x":1.0,"up":48,"next":-0.15},"UMich":{"n":24,"avg":0.06,"x":1.1,"up":54,"next":0.65}}},"RTY":{"normal":1.0,"unit":"%","ev":{"CPI":{"n":23,"avg":-0.16,"x":1.2,"up":48,"next":0.37},"Core PCE":{"n":23,"avg":0.19,"x":0.8,"up":52,"next":-0.4},"PPI":{"n":23,"avg":0.16,"x":1.1,"up":57,"next":0.48},"Payrolls":{"n":22,"avg":-0.38,"x":1.4,"up":50,"next":0.05},"Fed decision":{"n":17,"avg":-0.38,"x":1.0,"up":41,"next":0.51},"Retail sales":{"n":24,"avg":-0.07,"x":0.8,"up":42,"next":-0.05},"ISM mfg":{"n":24,"avg":0.01,"x":0.9,"up":58,"next":0.53},"GDP":{"n":23,"avg":0.22,"x":0.8,"up":52,"next":-0.14},"JOLTS":{"n":23,"avg":0.38,"x":0.9,"up":65,"next":0.59},"Jobless claims":{"n":97,"avg":-0.05,"x":1.1,"up":59,"next":-0.19},"UMich":{"n":24,"avg":0.07,"x":1.1,"up":50,"next":0.49}}},"US10Y":{"normal":3.8,"unit":"bp","ev":{"CPI":{"n":23,"avg":0.8,"x":1.1,"up":52,"next":-1.8},"Core PCE":{"n":23,"avg":-0.6,"x":0.8,"up":52,"next":-0.6},"PPI":{"n":23,"avg":-1.8,"x":1.4,"up":30,"next":0.3},"Payrolls":{"n":22,"avg":0.6,"x":1.3,"up":55,"next":0.6},"Fed decision":{"n":17,"avg":2.4,"x":1.1,"up":76,"next":-0.1},"Retail sales":{"n":24,"avg":-1.6,"x":0.9,"up":33,"next":1.3},"ISM mfg":{"n":24,"avg":0.5,"x":1.3,"up":58,"next":0.8},"GDP":{"n":23,"avg":0.2,"x":0.8,"up":57,"next":-0.6},"JOLTS":{"n":23,"avg":-0.4,"x":1.2,"up":48,"next":-0.5},"Jobless claims":{"n":97,"avg":-0.4,"x":1.0,"up":46,"next":0.8},"UMich":{"n":24,"avg":1.5,"x":1.0,"up":62,"next":-0.2}}},"US05Y":{"normal":4.0,"unit":"bp","ev":{"CPI":{"n":23,"avg":0.6,"x":1.2,"up":48,"next":-1.5},"Core PCE":{"n":23,"avg":-1.2,"x":0.8,"up":43,"next":-0.9},"PPI":{"n":23,"avg":-2.2,"x":1.4,"up":26,"next":0.7},"Payrolls":{"n":22,"avg":1.3,"x":1.5,"up":55,"next":0.0},"Fed decision":{"n":17,"avg":3.0,"x":1.2,"up":71,"next":-0.5},"Retail sales":{"n":24,"avg":-1.3,"x":1.0,"up":38,"next":1.8},"ISM mfg":{"n":24,"avg":0.6,"x":1.3,"up":54,"next":0.8},"GDP":{"n":23,"avg":-0.3,"x":0.8,"up":48,"next":-1.1},"JOLTS":{"n":23,"avg":-0.3,"x":1.1,"up":39,"next":-0.6},"Jobless claims":{"n":97,"avg":-0.4,"x":1.1,"up":47,"next":0.6},"UMich":{"n":24,"avg":2.1,"x":1.1,"up":67,"next":-0.4}}}};
 const STATS_NOTE = "Close to close. A normal day: ES 0.72%, NQ 1.04%, RTY 1.00%, 10Y 3.8bp, 5Y 4.0bp. \"Up on\" is the share of these days that closed higher (for yields: rose). ES and SPY track the S&P 500, NQ and QQQ the Nasdaq 100, RTY and IWM the Russell 2000.";
 const LABELS = {"Payrolls":"Payrolls","CPI":"CPI","Core PCE":"PCE","PPI":"PPI","Fed decision":"Fed decision","Retail sales":"Retail sales","ISM mfg":"ISM manufacturing","GDP":"GDP","JOLTS":"JOLTS","Jobless claims":"Jobless claims","UMich":"UMich"};
@@ -543,7 +592,7 @@ const START = {
     ["Bonds and stocks", [
       ["yield","What is a bond yield?","What a Treasury pays you each year. When bond prices fall, yields rise."],
       ["ratesstocks","Why do rates move stocks?","Higher rates make future profits worth less today."],
-      ["curve","What is the yield curve?","Short and long yields side by side. Its shape shows what bond traders fear."],
+      ["curve","What is the yield curve?","Short and long yields side by side, and what bear, bull, steepener and flattener mean."],
       ["dollar","Why does the dollar matter?","A strong dollar tightens money worldwide and trims US tech's foreign profits."]
     ]]
   ],
@@ -567,7 +616,7 @@ const START = {
     ["regime","Right now","The rule the market follows today, and where inflation, the Fed and yields stand."],
     ["since","Since October","Every big release since 1 October and what stocks did that day."],
     ["yields","Yields","What the 2-year, 10-year and 30-year each listen to, and where they are."],
-    ["curve","Yield curve","The curve's shape now, and what each kind of move means for stocks."],
+    ["curve","Yield curve","The four curve moves in plain words, and when stocks rise or fall with each."],
     ["data","Data releases","Which releases move stocks most, how they usually hit, and the next date."],
     ["clock","Calendar","The coming weeks in your time zone, plus the trading day and rules of thumb."]
   ],
@@ -765,7 +814,9 @@ const ITEMS = {
   /* ---------- curve ---------- */
   curve:{kicker:"The basics", title:"The yield curve",
     plain:"The yield curve lines up Treasury yields from short loans (2 years) to long ones (30 years). Normally long loans pay more, so the line slopes up. The gap between the 10-year and the 2-year is the quick way to read its slope.",
-    blocks:[["Bull, bear, steep, flat","Bear: yields rising, so bond prices falling. Bull: yields falling. Steepener: the gap between long and short yields widens. Flattener: it narrows. So a bull flattener means all yields fall, the long end most."],
+    blocks:[["Bear or bull: which way yields went","Bear means yields rose. Bull means yields fell. The names come from bond prices, which move the other way to yields: when yields rise, bond prices fall, so it is a bear market for people who own bonds."],
+            ["Steepener or flattener: which end moved more","Picture the line from the 2Y on the left to the 30Y on the right. Steepener: the gap between them got wider, so the line tilts up more. Flattener: the gap got smaller, so the line lies flatter."],
+            ["The four moves",{head:["Move","What happened","Usually means"], rows:[["Bear steepener","All yields up, the 30Y most","Worry about debt or lasting inflation, or a faster economy"],["Bear flattener","All yields up, the 2Y most","More Fed hikes coming"],["Bull steepener","All yields down, the 2Y most","Fed cuts coming sooner"],["Bull flattener","All yields down, the 30Y most","Slower growth or lower inflation ahead, or money hiding in long bonds"]], left:true, note:"None of them tells you on its own where stocks go. That depends on why yields moved: open each move for when stocks rise and when they fall."}],
             ["The 10Y minus 2Y spread","The gap between the 10-year and 2-year yields. Positive is the normal shape. Negative (inverted) means the market expects cuts, which has often come before recessions."],
             ["Now","0.17 points on 15 Dec: the 10Y at 4.84% over the 2Y at 4.67%. It was 0.41 on 30 Sep and touched 0.14 on 9, 11 and 14 Dec, the narrowest since this sheet started."],
             ["Our read","A flattening curve while the Fed hikes is the classic late-cycle picture: short rates held up by the Fed, long rates pulled down by slower growth ahead. It is not inverted yet."],
@@ -773,26 +824,41 @@ const ITEMS = {
     tv:[["TVC:US10Y-TVC:US02Y","10Y minus 2Y spread"]], fred:[["T10Y2Y","10Y minus 2Y, daily"]],
     rel:["bullflat","bearflat","y2","y10"]},
   bearsteep:{kicker:"Curve move", title:"Bear steepener",
-    blocks:[["What happens","All yields rise, the long end most."],
-            ["What it signals","Term premium: deficits, heavy supply, sticky inflation, weak auctions. Investors want more pay for lending long."],
-            ["For stocks","The worst shape for NQ, because it hits valuations directly. September looked like this after the 23 Sep auction."]],
-    rxs:[["The move",["2Y u","30Y uu"],["NQ dd","ES d"]]], rel:["termprem","auctions","y30"]},
+    plain:"All yields go up, and the 30-year goes up the most. The gap between the 30Y and the 2Y gets wider, so the line from short to long tilts up more.",
+    blocks:[["Why it has that name","Bear: yields rose, so bond prices fell, a bad day for people who own bonds. Steepener: the gap between the long end and the short end got wider."],
+            ["What usually causes it","Investors want more pay to lend for 30 years. That happens when they worry about government debt, heavy bond sales or inflation that won't go away. It also happens when the economy speeds up and the Fed is not the reason."],
+            ["When stocks rise with it","When the reason is growth: a faster economy or strong company news. Profits grow fast enough to outweigh the higher yields."],
+            ["When stocks fall with it","When the reason is debt, weak bond auctions or lasting inflation. The 30Y sets what far-off profits are worth today, so NQ falls hardest. After a weak 5-year auction on 23 Sep, the 2Y rose 17bp and the 30Y 35bp from 22 to 30 Sep (Treasury data)."],
+            ["Since October","5 days. NQ rose on 4, including 16 Dec: 2Y +4bp, 30Y +6bp, NQ +2.04% as chip stocks jumped. The one fall was 13 Nov, the PPI day: 2Y +2bp, 30Y +4bp, NQ −1.22%."],
+            ["In our data", CURVE_TABLE("bearsteep")]],
+    rxs:[["Growth",["2Y u","30Y uu"],["NQ u","ES u"]],["Debt or inflation",["2Y u","30Y uu"],["NQ dd","ES d"]]], rel:["termprem","auctions","y30"]},
   bearflat:{kicker:"Curve move", title:"Bear flattener",
-    blocks:[["What happens","All yields rise, the short end most."],
-            ["What it signals","The market prices more Fed hikes. The classic hiking-cycle move."],
-            ["Watch","The 2Y right after CPI and payrolls. 10 to 13 Nov was a bear flattener: the 2Y rose 40bp in four sessions after the hot October CPI (Treasury data)."]],
-    rxs:[["The move",["2Y uu","30Y u"],["NQ d","ES d"]]], rel:["y2","fed"]},
+    plain:"All yields go up, and the 2-year goes up the most. The gap between the 30Y and the 2Y gets smaller, so the line lies flatter.",
+    blocks:[["Why it has that name","Bear: yields rose. Flattener: the gap between the long end and the short end got smaller, because the short end rose more."],
+            ["What usually causes it","Traders expect more Fed hikes, or faster ones. The 2Y follows the Fed, so it moves first and most."],
+            ["When stocks fall with it","When hot inflation forces the Fed's hand. 10 Nov, the hot October CPI: 2Y +17bp, 30Y +9bp, NQ −0.60%. From 9 to 13 Nov the 2Y rose 32bp and the 30Y 21bp (Treasury data)."],
+            ["When stocks rise with it","When yields rise because the economy looks strong and traders can live with the hikes (our read). Since October this has been the usual case: NQ rose on 6 of 7 such days, 1.10% on average."],
+            ["In our data", CURVE_TABLE("bearflat")]],
+    rxs:[["Strong economy",["2Y uu","30Y u"],["NQ u","ES u"]],["Hot inflation",["2Y uu","30Y u"],["NQ d","ES d"]]], rel:["y2","fed","fight"]},
   bullsteep:{kicker:"Curve move", title:"Bull steepener",
-    blocks:[["What happens","All yields fall, the short end most."],
-            ["What it signals","Rate cuts are coming. Good news on a soft landing, bad news if growth is breaking. It has shown up before past recessions."],
-            ["Ask first","Why is the Fed about to cut? The answer decides whether stocks like it."]],
-    rxs:[["The move",["2Y dd","30Y d"],["NQ f","ES f"]]], rel:["recession","claims"]},
-  bullflat:{kicker:"Curve move · since 30 Sep", title:"Bull flattener",
-    blocks:[["What happens","All yields fall, the long end most."],
-            ["What it signals","Growth fear or a flight to safety. Money runs into long bonds."],
-            ["Now","This is the move from 30 Sep to 15 Dec: 2Y −21bp, 5Y −43bp, 10Y −45bp, 30Y −40bp (Treasury data). The S&P 500 fell to its lowest close since April on 15 Dec, so falling yields came with falling stocks."],
-            ["For stocks","Big quality tech tends to hold up better than cyclicals (our read). In December the chip makers led the drop instead, on China export news (Nvidia (NVDA) −51% from its high)."]],
-    rxs:[["The move",["2Y d","30Y dd"],["NQ f","ES d"]],["December",["2Y d","10Y d"],["NQ d","ES d"]]], rel:["recession","curve"]},
+    plain:"All yields go down, and the 2-year goes down the most. The gap between the 30Y and the 2Y gets wider, so the line tilts up more.",
+    blocks:[["Why it has that name","Bull: yields fell, so bond prices rose, a good day for people who own bonds. Steepener: the gap got wider, because the short end fell more."],
+            ["What usually causes it","Traders expect the Fed to cut sooner or more. It has shown up before past recessions."],
+            ["When stocks rise with it","When cuts would come because inflation is cooling and the economy holds up. Until September this was the usual case: NQ rose on 20 of 28 such days."],
+            ["When stocks fall with it","When cuts would come because the economy is cracking. Since October NQ fell on 10 of 12 such days, 2.42% on average. 4 Dec, payrolls −6K: 2Y −7bp, 30Y −5bp, NQ −2.59%."],
+            ["Ask first","Why would the Fed cut? The answer decides whether stocks like it."],
+            ["In our data", CURVE_TABLE("bullsteep")]],
+    rxs:[["Inflation cooling",["2Y dd","30Y d"],["NQ uu","ES u"]],["Growth scare",["2Y dd","30Y d"],["NQ dd","ES dd"]]], rel:["recession","goldilocks","claims"]},
+  bullflat:{kicker:"Curve move since 30 Sep", title:"Bull flattener",
+    plain:"All yields go down, and the 30-year goes down the most. The gap between the 30Y and the 2Y gets smaller, so the line lies flatter.",
+    blocks:[["Why it has that name","Bull: yields fell. Flattener: the gap got smaller, because the long end fell more."],
+            ["What usually causes it","Investors expect slower growth or lower inflation for years ahead, or they hide in long bonds to be safe. It often comes while the Fed is still hiking, which holds the 2Y up."],
+            ["When stocks rise with it","When long-run inflation worries ease. Lower long yields make far-off profits worth more, which helps NQ most. 9 Dec, the day the Fed hiked: 2Y −5bp, 30Y −7bp, NQ +0.60%."],
+            ["When stocks fall with it","When it is fear and money runs into long bonds. 25 Nov, the PCE day: 2Y −2bp, 30Y −6bp, NQ −0.64%."],
+            ["Now","This is the whole move from 30 Sep to 15 Dec: 2Y −21bp, 5Y −43bp, 10Y −45bp, 30Y −40bp (Treasury data). NQ fell 15.4% over the same stretch, and the S&P 500 made its lowest close since April on 15 Dec. Day by day, the worst days for NQ were bull steepeners, when the 2Y led the drop."],
+            ["In December","The chip makers led the drop, on China export news (Nvidia (NVDA) −51% from its high)."],
+            ["In our data", CURVE_TABLE("bullflat")]],
+    rxs:[["Inflation worry eases",["2Y d","30Y dd"],["NQ u","ES u"]],["Fear",["2Y d","30Y dd"],["NQ d","ES d"]],["30 Sep to 15 Dec",["2Y d","30Y dd"],["NQ dd","ES d"]]], rel:["recession","curve"]},
 };
 
 /* ---------- regime ---------- */
@@ -943,14 +1009,38 @@ const CURVE = {
   aria: "Treasury yield curve on 30 Sep 2026 and 15 Dec 2026. Every maturity is lower on 15 Dec; the 10-year fell 45bp and the 2-year 21bp.",
   source: "US Treasury daily par yield curve. 2Y −21bp, 3Y −34bp, 5Y −43bp, 10Y −45bp, 30Y −40bp.",
   spread: "0.17 points on 15 Dec, down from 0.41 on 30 Sep",
-  read: "All yields fell and the long end fell most: a bull flattener, the growth-fear shape. The 2Y stays high because the Fed is still hiking. From 2Y to 5Y the curve is now flat at 4.66 to 4.67%."
+  read: "All yields fell and the long end fell most: a bull flattener. NQ fell 15.4% over the same stretch, so lower yields came from worry, not relief (our read). The 2Y stays high because the Fed is still hiking."
+};
+const CURVE_NAMES = {
+  title: "Every curve move has a two-word name",
+  sub: "Click a move for when stocks rise and when they fall with it.",
+  parts: [["The first word: which way yields went","<b>Bear</b> means yields rose. <b>Bull</b> means yields fell. The names come from bond prices, which move the other way: when yields rise, bond prices fall, a bear market for people who own bonds."],
+          ["The second word: which end moved more","<b>Steepener</b> means the gap between the 30Y and the 2Y got wider, so the line tilts up more. <b>Flattener</b> means the gap got smaller, so the line lies flatter."]],
+  cols: ["Steepener: the gap gets wider","Flattener: the gap gets smaller"],
+  rows: ["Bear: yields go up","Bull: yields go down"]
 };
 const CURVES = [
-  ["bearsteep","Bear steepener","Long end leads up. Term premium, deficits, weak auctions.","30,62 75,58 125,54 180,50","30,56 75,44 125,30 180,16",["2Y u","30Y uu"],["NQ dd","ES d"],false],
-  ["bearflat","Bear flattener","Short end leads up. The market prices more hikes.","30,62 75,58 125,54 180,50","30,24 75,28 125,32 180,36",["2Y uu","30Y u"],["NQ d","ES d"],false],
-  ["bullsteep","Bull steepener","Short end leads down. Cuts coming; ask why.","30,40 75,36 125,32 180,28","30,84 75,68 125,50 180,38",["2Y dd","30Y d"],["NQ f","ES f"],false],
-  ["bullflat","Bull flattener","Long end leads down. Growth fear, flight to safety.","30,40 75,36 125,32 180,28","30,48 75,54 125,60 180,64",["2Y d","30Y dd"],["NQ f","ES d"],true]
+  ["bearsteep","Bear steepener","All yields rise, the 30Y most.","Usually worry about debt or lasting inflation, or a faster economy.","30,62 75,58 125,54 180,50","30,56 75,44 125,30 180,16",false],
+  ["bearflat","Bear flattener","All yields rise, the 2Y most.","Usually more Fed hikes coming.","30,62 75,58 125,54 180,50","30,24 75,28 125,32 180,36",false],
+  ["bullsteep","Bull steepener","All yields fall, the 2Y most.","Usually Fed cuts coming sooner.","30,40 75,36 125,32 180,28","30,84 75,68 125,50 180,38",false],
+  ["bullflat","Bull flattener","All yields fall, the 30Y most.","Usually slower growth or lower inflation ahead, or money hiding in long bonds.","30,40 75,36 125,32 180,28","30,48 75,54 125,60 180,64",true]
 ];
+const CURVE_WHY = {
+  title: "So when do NQ and ES go up? It depends on why yields moved",
+  sub: "The name tells you which end moved. The reason tells you where stocks go.",
+  cells: [
+    ["goldilocks","Yields fall because inflation is cooling","The Fed can stop hiking or cut while the economy is fine. NQ usually gains most.",["2Y d","10Y d"],["NQ uu","ES u"]],
+    ["recession","Yields fall because traders fear a recession","Cuts look likely because the economy is cracking, so profits are at risk.",["2Y dd","10Y d"],["NQ dd","ES d"]],
+    ["ratesstocks","Yields rise slowly because the economy is strong","Profits grow fast enough to outweigh higher yields.",["2Y u","10Y u"],["NQ u","ES u"]],
+    ["termprem","Yields rise fast on inflation, Fed hikes or debt","Far-off profits are worth less today, so NQ falls hardest.",["2Y uu","10Y uu"],["NQ dd","ES d"]]
+  ],
+  flipTitle: "The same move can flip from good to bad",
+  flip: "Until September, NQ rose on 20 of 28 bull steepener days: falling short yields read as cuts with a healthy economy. Since 1 October it fell on 10 of 12, by 2.42% on average: the same move now reads as a growth scare. Rising yields flipped the other way, so lately NQ has mostly risen on days when yields rose (our read of the counts below).",
+  head: ["Curve move","Jan to Sep: NQ higher","Since 1 Oct: NQ higher"],
+  ask: [["Which release moved yields?","A hot inflation print pushing yields up is the bad kind. Since November, weak data pulling yields down has hurt too.",null],
+        ["How fast?","A 10bp day does more damage than a slow drift.","speed"]]
+};
+
 
 /* ---------- data releases ---------- */
 const DATA_META = {
@@ -1303,13 +1393,24 @@ function curveChart(){
   return s + `</svg>`;
 }
 function renderCurve(){
-  const el = document.getElementById("p-curve");
+  const el = document.getElementById("p-curve"), N = CURVE_NAMES, W = CURVE_WHY;
+  const of = ([days, up]) => `${up} of ${days} days`;
+  const card = ([k,t,moved,cause,b,a,now]) => `<button class="hit cv${now ? " now" : ""}" data-k="${k}"><svg viewBox="0 0 200 110" aria-hidden="true"><line class="base" x1="20" y1="94" x2="190" y2="94"/><polyline class="before" points="${b}"/><polyline class="after" points="${a}"/><text class="ax" x="30" y="107" text-anchor="middle">2Y</text><text class="ax" x="180" y="107" text-anchor="middle">30Y</text><text class="ax" x="8" y="14">yield ↑</text></svg><span class="t">${t}${now ? '<span class="pill">Since 30 Sep</span>' : '<span class="chev">›</span>'}</span><p class="moved">${moved}</p><p>${cause}</p><dl class="cvd"><dt>NQ higher, Jan to Sep</dt><dd>${of(CURVE_DATA[k].jan)}</dd><dt>NQ higher, since 1 Oct</dt><dd>${of(CURVE_DATA[k].oct)}</dd></dl></button>`;
   put(el, `<div><div class="sec-h"><h2>${CURVE.title}</h2><p>${CURVE.sub}</p></div>
     <div class="curve-now"><div class="card chart">${curveChart()}<p class="note">${CURVE.source}</p></div>
     <button class="hit card nowbox" data-k="curve"><span class="lab">The 10Y minus 2Y spread</span><span class="big">${CURVE.spread}</span><p>${CURVE.read}</p><span class="chev">What the spread tells you ›</span></button></div></div>
-    <div><div class="sec-h"><h2>Four shapes, four stories</h2><p>Shapes are schematic. Dashed: before. Solid: after.</p></div>
-    <div class="card mnemo"><span><b>Bear</b> = yields up</span><span><b>Bull</b> = yields down</span><span><b>Steepener or flattener</b> = which end moved more</span></div>
-    <div class="curves">${CURVES.map(([k,t,d,b,a,i,o,now]) => `<button class="hit cv${now ? " now" : ""}" data-k="${k}"><svg viewBox="0 0 200 110" aria-hidden="true"><line class="base" x1="20" y1="94" x2="190" y2="94"/><polyline class="before" points="${b}"/><polyline class="after" points="${a}"/><text class="ax" x="30" y="107" text-anchor="middle">2Y</text><text class="ax" x="180" y="107" text-anchor="middle">30Y</text><text class="ax" x="8" y="14">yield ↑</text></svg><span class="t">${t}${now ? '<span class="pill">Since Sep</span>' : '<span class="chev">›</span>'}</span><p>${d}</p>${rx(i,o)}</button>`).join("")}</div></div>`);
+    <div><div class="sec-h"><h2>${N.title}</h2><p>${N.sub}</p></div>
+    <div class="card names">${N.parts.map(([h,p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>
+    <div class="cvgrid"><span class="corner"></span>${N.cols.map(c => `<span class="ch">${c}</span>`).join("")}
+      <span class="rh">${N.rows[0]}</span>${card(CURVES[0])}${card(CURVES[1])}
+      <span class="rh">${N.rows[1]}</span>${card(CURVES[2])}${card(CURVES[3])}</div>
+    <p class="note cvnote">The small charts are drawings, not data. Dashed line: before. Solid line: after.</p></div>
+    <div><div class="sec-h"><h2>${W.title}</h2><p>${W.sub}</p></div>
+    <div class="whygrid">${W.cells.map(([k,t,p,i,o]) => `<button class="hit card why" data-k="${k}"><span class="t">${t}<span class="chev">›</span></span><p>${p}</p>${rx(i,o)}</button>`).join("")}</div>
+    <div class="card flip"><h3>${W.flipTitle}</h3><p>${W.flip}</p>
+      <table class="stats"><thead><tr>${W.head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${CURVES.map(([k,t]) => `<tr${k === "bullsteep" ? ' class="em"' : ""}><td>${t}</td><td>${of(CURVE_DATA[k].jan)}</td><td>${of(CURVE_DATA[k].oct)}</td></tr>`).join("")}</tbody></table>
+      <p class="note">${CURVE_NOTE}</p></div>
+    <div class="card asks"><h3>On the day, ask two things</h3>${W.ask.map(([q,t,k]) => `<p><b>${q}</b> ${t}${k ? ` <button class="hit lnk" data-k="${k}">${ITEMS[k].title} ›</button>` : ""}</p>`).join("")}</div></div>`);
 }
 
 /* ---------- data releases ---------- */
@@ -1416,7 +1517,7 @@ function openItem(k){
   }
   if (it.since) h += `<div class="meta">${tagx(it.read, it.readLabel)}<span>${it.time}</span></div><div class="blk"><h4>What the market did that day</h4>${rx(it.ins, it.outs)}<p class="note" style="margin-top:8px">${it.moves}</p></div>`;
   (it.blocks || []).forEach(([t,p]) => h += typeof p === "string" ? `<div class="blk"><h4>${t}</h4><p>${p}</p></div>`
-    : `<div class="blk">${t ? `<h4>${t}</h4>` : ""}<table class="stats"><thead><tr>${p.head.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${p.rows.map(r => `<tr>${r.map((c, i) => `<td${i && /^−/.test(c) ? ' class="down-t"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>${p.note ? `<p class="note" style="margin-top:8px">${p.note}</p>` : ""}</div>`);
+    : `<div class="blk">${t ? `<h4>${t}</h4>` : ""}<table class="stats${p.left ? " txt" : ""}"><thead><tr>${p.head.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${p.rows.map(r => `<tr>${r.map((c, i) => `<td${i && /^−/.test(c) ? ' class="down-t"' : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>${p.note ? `<p class="note" style="margin-top:8px">${p.note}</p>` : ""}</div>`);
   if (it.rxs) h += `<div class="blk"><h4>Reaction</h4>${it.rxs.map(([l,i,o]) => `<div class="rxrow"><span>${l}</span>${rx(i,o)}</div>`).join("")}</div>`;
   if (it.take) h += `<div class="blk"><h4>What the numbers say</h4><p>${it.take}</p></div>`;
   if (it.stat) h += statsTable(it.stat);
@@ -1522,7 +1623,7 @@ function route(){
       const rb = ck.querySelector(".rulesblk");
       src.push([rb.querySelector("h2").textContent, from(rb.querySelector(".rules"), rb.querySelector(".foot"))]);
 
-      const NOSPLIT = "button,.row,.slot,.sec-h,.head,p,svg,h2,h3,h4,.wk,.cv,.blk,.rxlines,.rules>div,.clocknote,.rule-card";
+      const NOSPLIT = "button,.row,.slot,.sec-h,.head,p,svg,h2,h3,h4,.wk,.cv,.blk,.rxlines,.rules>div,.clocknote,.rule-card,.cvgrid,.names,.whygrid,.flip,.asks";
       const KEEP = ".wk,.sec-h,.hrow,.mnemo";
       const run = () => src.forEach(([name, root]) => {
         let inner, clones = [], n = 0;
