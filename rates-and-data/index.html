@@ -93,6 +93,12 @@ h1{font:650 clamp(32px,4vw,48px)/1.05 var(--display);letter-spacing:-.03em;margi
 .tzpick select:hover{border-color:var(--hover-line)}
 :root[data-theme=light] .tzpick select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a12c8' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
 .tzpick option{background:var(--ink1);color:var(--paper)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tabpick{display:none;flex:1 1 auto;min-width:0;padding:4px 0 8px}
+.tabpick > span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tabpick select{width:100%;height:44px;border-radius:999px;border:1px solid var(--sel-bg);background:var(--sel-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230a0810' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 18px center;color:var(--sel-fg);font:600 16px/1 var(--sans);padding:0 44px 0 18px;cursor:pointer;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
+:root[data-theme=light] .tabpick select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ffffff' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+.tabpick option{background:var(--ink1);color:var(--paper)}
 .tab{flex:none;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--hair);background:var(--fill);color:var(--body);font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
 .tab:hover{border-color:var(--hover-line);color:var(--paper)}
 .tab[aria-selected=true]{background:var(--sel-bg);color:var(--sel-fg);border-color:var(--sel-bg)}
@@ -297,6 +303,22 @@ h2{font:600 clamp(22px,2.2vw,27px)/1.2 var(--display);letter-spacing:-.02em;max-
 .start-top{padding:30px 32px;display:grid;gap:22px}
 .start-top h2{font:650 clamp(26px,2.6vw,34px)/1.2 var(--display);letter-spacing:-.02em;max-width:none}
 .start-top .lead{font-size:19px;line-height:1.55;color:var(--body);max-width:72ch}
+.start-top .intro{display:grid;gap:14px}
+/* the first screen ends on the chain card, never halfway through the next section */
+.start-top.fill{align-content:center}
+.start-top.big{padding:40px 40px 38px;gap:30px}
+.start-top.big .intro{gap:16px}
+.start-top.big h2{font-size:clamp(32px,3.1vw,46px)}
+.start-top.big .lead{font-size:21px;max-width:72ch}
+.start-top.big .chain .step{padding:26px 26px 24px;gap:10px}
+.start-top.big .chain .n{width:34px;height:34px;font-size:16px}
+.start-top.big .chain .t{font-size:22px}
+.start-top.big .chain p{font-size:17.5px}
+.start-top.tight{padding:20px 26px;gap:14px}
+.start-top.tight .intro{gap:8px}
+.start-top.tight .lead{font-size:17px}
+.start-top.tight .chain{gap:12px}
+.start-top.tight .chain .step{padding:12px 16px;gap:5px}
 .chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .chain li{position:relative;display:flex}
 .chain li:not(:last-child)::after{content:"→";position:absolute;right:-28px;width:28px;top:50%;transform:translateY(-50%);text-align:center;color:var(--muted);font:600 20px/1 var(--sans)}
@@ -470,7 +492,7 @@ mark.hl.flash{animation:hlflash 1.6s ease}
 /* screen density: tighter than the PDF pages, and never applied while the PDF or picture is laid out */
 @media screen{
   body:not(.mode-print):not(.mode-poster){font-size:16px;line-height:1.5}
-  :where(body:not(.mode-print):not(.mode-poster)) .wrap{padding-top:24px;padding-bottom:44px}
+  :where(body:not(.mode-print):not(.mode-poster)) .wrap{padding-top:24px;padding-bottom:96px}
   :where(body:not(.mode-print):not(.mode-poster)) .navrow{margin-top:14px;margin-bottom:20px}
   :where(body:not(.mode-print):not(.mode-poster)) .panel{gap:22px}
   :where(body:not(.mode-print):not(.mode-poster)) .sec-h{margin-bottom:10px}
@@ -509,6 +531,18 @@ mark.hl.flash{animation:hlflash 1.6s ease}
 @media screen and (max-width:1340px){
   .toolbtn .lbl{display:none}
   .toolbtn{padding:0 12px}
+}
+/* the chain steps line up their "Learn this" links */
+@media screen and (min-width:641px){
+  .chain > li{display:grid}
+  .chain .step{grid-template-rows:auto auto 1fr auto}
+}
+/* tablets and narrow windows: the tabs wrap instead of scrolling sideways */
+@media screen and (min-width:641px) and (max-width:1099px){
+  .tabs{flex-wrap:wrap;overflow:visible;gap:6px}
+  .tab{height:40px;padding:0 15px;font-size:15px}
+  .navtools{align-self:flex-start;padding-top:4px}
+  .toolbtn{height:40px}
 }
 @media screen and (max-width:1000px){
   .regimes{grid-template-columns:minmax(0,1fr)}
@@ -574,6 +608,34 @@ mark.hl.flash{animation:hlflash 1.6s ease}
   .cal .row{grid-template-columns:96px 66px minmax(0,1fr) 14px;padding:12px 16px}
   .tzpick > span{display:none}
   .rows > .row{padding:14px 16px}
+  .explain .row{grid-template-columns:minmax(0,1fr) 14px;gap:4px 12px}
+  .explain .row > b{grid-column:1;grid-row:1}
+  .explain .row > p{grid-column:1;grid-row:2}
+  .explain .row > .chev{grid-column:2;grid-row:1 / 3}
+  /* phones: a section menu instead of a row of tabs, so nothing scrolls sideways */
+  .tabs{display:none}
+  .tabpick{display:block}
+  .navtools{padding:4px 0 8px 8px}
+  .sheet{padding-bottom:48px}
+  .stats{font-size:14px}
+  .stats th{font-size:12.5px;padding:7px 4px}
+  .stats td{padding:8px 4px}
+  .stats.txt th,.stats.txt td{padding-right:8px}
+}
+@media screen and (max-width:400px){
+  .ylist .row{grid-template-columns:48px minmax(0,1fr) auto 12px}
+  .ylist .row > :nth-child(1){grid-column:1;grid-row:1}
+  .ylist .row > :nth-child(2){grid-column:2 / 4;grid-row:1}
+  .ylist .row > :nth-child(4){grid-column:2;grid-row:2}
+  .ylist .row > :nth-child(5){grid-column:3;grid-row:2;align-self:center}
+  .ylist .row > :nth-child(3){grid-column:2 / 4;grid-row:3}
+  .ylist .row > :nth-child(6){grid-column:2 / 4;grid-row:4}
+  .ylist .row > :nth-child(7){grid-column:4;grid-row:1 / 3}
+  .cal .row{grid-template-columns:80px minmax(0,1fr) 12px;gap:2px 12px}
+  .cal .row > .d{grid-column:1;grid-row:1}
+  .cal .row > .tm{grid-column:1;grid-row:2}
+  .cal .row > .w{grid-column:2;grid-row:1 / 3}
+  .cal .row > .chev{grid-column:3;grid-row:1 / 3}
 }
 </style>
 </head>
@@ -595,6 +657,7 @@ mark.hl.flash{animation:hlflash 1.6s ease}
   <div class="key" id="key"></div>
 
   <div class="navrow">
+  <label class="tabpick"><span>Go to section</span><select id="tabsel" aria-label="Go to section"></select></label>
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button class="tab" role="tab" id="tab-start" aria-controls="p-start">Start here</button>
     <button class="tab" role="tab" id="tab-regime" aria-controls="p-regime">Right now</button>
@@ -1418,8 +1481,8 @@ new MutationObserver(paintThemeBtn).observe(document.documentElement, {attribute
 function renderStart(){
   const el = document.getElementById("p-start");
   put(el, `<div class="card start-top">
-      <h2>${START.title}</h2>
-      <p class="lead">${START.lead}</p>
+      <div class="intro"><h2>${START.title}</h2>
+      <p class="lead">${START.lead}</p></div>
       <ol class="chain">${START.chain.map(([k,t,p], i) => `<li><button class="hit step" data-k="${k}"><span class="n">${i + 1}</span><span class="t">${t}</span><p>${p}</p><span class="more">Learn this ›</span></button></li>`).join("")}</ol>
       ${rxLines([[START.example[0], START.example[1], ["CPI u"].concat(FED_HOT), FED_HOT_OUT]])}
     </div>
@@ -1431,6 +1494,7 @@ function renderStart(){
       <div class="tabguide-wrap"><div class="sec-h"><h2>${START.ttitle}</h2></div><div class="card rows tabguide">${START.tabs.map(([k,t,d]) => `<button class="hit row" data-tab="${k}"><span class="t">${t}</span><p>${d}</p><span class="chev">›</span></button>`).join("")}</div></div>
     </div>
     <p class="note">${START.tip}</p>`);
+  fitStart();
 }
 
 /* ---------- regime ---------- */
@@ -1831,6 +1895,26 @@ function pager(t){
 }
 function renderAll(){ renderHead(); TABS.forEach(t => { RENDER[t](); pager(t); }); }
 /* after a tab change further down the page, bring the new tab's top up under the sticky bar */
+function fitStart(){
+  const c = document.querySelector("#p-start .start-top"), pn = document.getElementById("p-start");
+  if (!c || FIXED) return;
+  c.style.minHeight = ""; c.classList.remove("fill", "big", "tight");
+  if (pn.hidden || window.innerWidth <= 640) return;
+  const top = c.getBoundingClientRect().top + window.scrollY, room = window.innerHeight - top - 24;
+  const next = c.nextElementSibling;
+  if (next && c.offsetHeight + 22 + next.offsetHeight <= room) return;           // everything fits: nothing is cut
+  if (c.offsetHeight > room){                                                    // a short screen: tighten the card to end at the fold
+    c.classList.add("tight");
+    if (c.offsetHeight > room){ c.classList.remove("tight"); return; }
+  } else {                                                                       // a tall screen: larger type, then fill to the fold
+    c.classList.add("big");
+    if (c.offsetHeight > room) c.classList.remove("big");
+  }
+  c.classList.add("fill"); c.style.minHeight = room + "px";
+}
+let fitQueued = false;
+window.addEventListener("resize", () => { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitStart(); }); });
+if (document.fonts) document.fonts.ready.then(fitStart);
 function toTop(id){ const n = document.querySelector(".navrow"), p = document.getElementById("p-" + id);
   const y = p.getBoundingClientRect().top + window.scrollY - n.offsetHeight - 24; if (window.scrollY > y) window.scrollTo(0, Math.max(0, y)); }
 function goTab(id){
@@ -1846,8 +1930,15 @@ function showTab(id){
     b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
     document.getElementById("p-" + t).hidden = !on;
   });
+  const ts = document.getElementById("tabsel"); if (ts && ts.value !== id) ts.value = id;
+  if (id === "start") fitStart();
   try { localStorage.setItem("rdcs3-tab", id); } catch(e){}
 }
+(function(){
+  const ts = document.getElementById("tabsel");
+  ts.innerHTML = TABS.map((t, i) => `<option value="${t}">${document.getElementById("tab-" + t).textContent} (${i + 1} of ${TABS.length})</option>`).join("");
+  ts.addEventListener("change", () => goTab(ts.value));
+})();
 document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b){ showTab(b.id.slice(4)); toTop(b.id.slice(4)); if (location.hash.slice(1) !== b.id.slice(4)) try { history.replaceState(null, "", "#" + b.id.slice(4)); } catch(err){} } });
 document.querySelector(".tabs").addEventListener("keydown", e => {
   if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
