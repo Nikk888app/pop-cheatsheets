@@ -485,7 +485,7 @@ body.mode-print .printpages{display:block}
 }
 /* the Highlighter stays in reach after the header scrolls away */
 @media screen and (min-width:641px){
-  body.hl-pin #markbtn{position:fixed;top:12px;right:14px;z-index:17;box-shadow:0 8px 24px var(--shadow)}
+  body.hl-pin #markbtn{position:fixed;top:12px;right:calc(14px + var(--sbw,0px));z-index:17;box-shadow:0 8px 24px var(--shadow)}
   body.hl-pin #markbtn:not([aria-pressed=true]){background:var(--ink1)}
 }
 .toolbtn .cnt{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--fill2);font-size:13px;display:inline-grid;place-items:center;color:var(--paper)}
@@ -495,7 +495,7 @@ mark.hl.flash{animation:hlflash 1.6s ease}
 .marking .panel,.marking .panel *,.marking .sheet,.marking .sheet *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 4.5l4 4L10 18l-5 1 1-5z' fill='%23facc15' stroke='%231c1530' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 5 21,crosshair}
 .marking .panel .pager *,.marking .panel .filters *,.marking .sheet .shtools *{cursor:pointer}
 .marking .panel button,.marking .panel .row,.marking .sheet button{-webkit-user-select:text;user-select:text}
-.markhint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 24px);padding:8px 8px 8px 18px;border-radius:16px;background:var(--sel-bg);color:var(--sel-fg);box-shadow:0 10px 30px var(--shadow);font-size:15px;line-height:1.4}
+.markhint{position:fixed;left:calc(50% - var(--sbw,0px) / 2);bottom:18px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 24px);padding:8px 8px 8px 18px;border-radius:16px;background:var(--sel-bg);color:var(--sel-fg);box-shadow:0 10px 30px var(--shadow);font-size:15px;line-height:1.4}
 .markhint .pbtn{height:40px;flex:none;border:0;background:var(--hl-solid);color:#1c1530}
 .markhint .pbtn.undo{background:transparent;color:inherit;border:1px solid currentColor;margin-right:-6px}
 .markhint .pbtn.undo:disabled{opacity:.4;cursor:default}
@@ -1917,12 +1917,27 @@ function openItem(k){
   if (it.rel && it.rel.length) h += `<div class="blk"><h4>Keep reading</h4><div class="rel">${it.rel.filter(r => ITEMS[r]).map(r => `<button class="hit" data-k="${r}">${ITEMS[r].title}</button>`).join("")}</div></div>`;
   h += `<p class="note">Analysis and journaling, not financial advice.</p>`;
   sheet.innerHTML = tzfill(h); openKey = k; applyMarks(sheet, "d-" + k);
-  if (drawer.hidden){ lastFocus = document.activeElement; drawer.hidden = false; document.body.style.overflow = "hidden"; }
+  if (drawer.hidden){ lastFocus = document.activeElement; drawer.hidden = false; lockScroll("drawer"); }
   sheet.scrollTop = 0; sheet.focus();
+}
+const LOCKS = new Set();
+function lockScroll(who){
+  if (!LOCKS.size){
+    const sbw = window.innerWidth - document.documentElement.clientWidth;      // 0 with overlay scrollbars (phones, trackpads)
+    document.documentElement.style.setProperty("--sbw", sbw + "px");
+    document.body.style.paddingRight = sbw ? sbw + "px" : "";
+    document.body.style.overflow = "hidden";
+  }
+  LOCKS.add(who);
+}
+function unlockScroll(who){
+  LOCKS.delete(who); if (LOCKS.size) return;
+  document.body.style.overflow = ""; document.body.style.paddingRight = "";
+  document.documentElement.style.setProperty("--sbw", "0px");
 }
 function closeItem(){
   openKey = null;
-  drawer.hidden = true; document.body.style.overflow = "";
+  drawer.hidden = true; unlockScroll("drawer");
   if (lastFocus) lastFocus.focus();
 }
 document.addEventListener("click", e => {
@@ -2062,7 +2077,7 @@ function openSaved(){
   x += `<div class="blk"><h4>Highlights</h4>${HL.length ? `<div class="savedlist">${[...HL].reverse().map(h => `<div class="sv"><button class="hit" data-jump="${h.id}"><span><mark class="hl">${esc(h.t.replace(/\s+/g, " ").slice(0, 180))}</mark></span><span class="where">${placeOf(h)}</span></button><button class="x" data-unhl="${h.id}" aria-label="Remove this highlight">×</button></div>`).join("")}</div><button class="pbtn clearhl" type="button" data-clearhl>Remove all highlights</button>` : `<p class="note">None yet.</p>`}</div>`;
   x += `<p class="note">Analysis and journaling, not financial advice.</p>`;
   sheet.innerHTML = tzfill(x); openKey = "__saved";
-  if (drawer.hidden){ lastFocus = document.activeElement; drawer.hidden = false; document.body.style.overflow = "hidden"; }
+  if (drawer.hidden){ lastFocus = document.activeElement; drawer.hidden = false; lockScroll("drawer"); }
   sheet.scrollTop = 0; sheet.focus();
 }
 function flash(m){ m.classList.remove("flash"); void m.offsetWidth; m.classList.add("flash"); }
@@ -2317,7 +2332,7 @@ function startTour(){
   tourFrom = cur ? cur.id.slice(4) : null; tourBack = document.activeElement;
   if (tourFrom !== "regime") showTab("regime");
   window.scrollTo(0, 0);
-  tourEl.hidden = false; document.body.style.overflow = "hidden";
+  tourEl.hidden = false; lockScroll("tour");
   tourWide = WIDE; if (WIDE) document.body.classList.remove("sheet-wide");     // the explainer opens at its normal width during the tour
   tourCard.style.minHeight = "";
   let tall = 0;
@@ -2328,7 +2343,7 @@ function startTour(){
 function endTour(){
   if (tourAt < 0) return;
   if (TOUR[tourAt].open) closeItem();
-  tourAt = -1; tourEl.hidden = true; document.body.style.overflow = "";
+  tourAt = -1; tourEl.hidden = true; unlockScroll("tour");
   if (tourWide) document.body.classList.add("sheet-wide");
   if (tourFrom && tourFrom !== "regime") showTab(tourFrom);
   window.scrollTo(0, 0);
